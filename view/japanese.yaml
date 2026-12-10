@@ -515,3 +515,5 @@ texts:
   japanese: '各項目を、その項目と factor の項目が名指す test を流して、PASS か FAIL に判定できる。無い test は、無いと分かる。'
 - english: The element checked-by, the item def.v0.28 of definition.tsv.
   japanese: '要素 checked-by。definition.tsv の項目 def.v0.28。'
+- english: 'An interactive bash of Debian and Ubuntu reads /etc/bash.bashrc before ~/.bashrc, and that file may print lines on standard output (seen on WSL, 2026-12-11: the hint of sudo of Ubuntu, 3 lines); test/words.sh takes the output of its commands from a file of the test.'
+  japanese: 'Debian と Ubuntu の対話の bash は、~/.bashrc の前に /etc/bash.bashrc を読む。その file は標準出力に行を出す事が有る（WSL で 2026-12-11 に見た。Ubuntu の sudo の案内の 3 行）。test/words.sh は、command の出力を test の file から読む。'
