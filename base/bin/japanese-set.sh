@@ -48,7 +48,8 @@ if [ "$drop" = 1 ]; then
         END { for (e in out) if (!(e in seen)) { print "FAIL " ENVIRON["JA_SHOWN"] ": no row for the text: " e > "/dev/stderr"; bad = 1 } exit bad }
     ' "$file" >"$new" || exit 1
 else
-    ja=$(printf '%s\n' "$2" | LC_ALL=C awk -v BINMODE=3 -f "$lib/uplus-encode.awk")
+    ja=$(JA_TEXT=$2 LC_ALL=C awk -f "$lib/uplus-encode.awk" --source 'BEGIN { e = uplus_encode(ENVIRON["JA_TEXT"]); if (UPLUS_ERR != "") exit 1; print e }') ||
+        fail "the Japanese text is not UTF-8"
     JA_EN=$1 JA_JA=$ja LC_ALL=C awk -v BINMODE=3 '
         BEGIN { en = ENVIRON["JA_EN"]; ja = ENVIRON["JA_JA"] }
         /^#/ { print; next }

@@ -1,0 +1,62 @@
+format: master.v0.03
+list: items
+name: id
+format-key: format
+keys:
+- key: id
+  of: name
+  kind: one
+  meaning: '要素 id。definition.tsv の項目 def.v0.06。'
+  pattern: def\.v[0-9]+\.(0[1-9]|[1-9][0-9]+)
+  kept: 'yes'
+- key: name
+  of: entry
+  kind: one
+  needed: 'yes'
+  meaning: '要素 name。definition.tsv の項目 def.v0.07。'
+  unique: 'yes'
+  pattern: '[a-z][a-z0-9]*(-[a-z0-9]+)*'
+  view: japanese
+- key: meaning
+  of: entry
+  kind: one
+  needed: 'yes'
+  meaning: '要素 meaning。definition.tsv の項目 def.v0.08。'
+  min: '1'
+  view: japanese
+- key: why
+  of: entry
+  kind: one
+  needed: 'yes'
+  meaning: '要素 why。definition.tsv の項目 def.v0.09。'
+  min: '1'
+  view: japanese
+- key: capability
+  of: entry
+  kind: one
+  needed: 'yes'
+  meaning: '要素 capability。definition.tsv の項目 def.v0.10。'
+  min: '1'
+  view: japanese
+- key: factor
+  of: entry
+  kind: list
+  meaning: '要素 factor。definition.tsv の項目 def.v0.11。'
+  refers: file
+  unique: entry
+  loop: 'no'
+- key: state
+  of: entry
+  kind: one
+  needed: 'yes'
+  meaning: '要素 state。definition.tsv の項目 def.v0.12。'
+  values:
+  - proposed
+  - adopted
+  - retired
+  view: japanese
+- key: replaced-by
+  of: entry
+  kind: one
+  meaning: '要素 replaced-by。definition.tsv の項目 def.v0.13。'
+  refers: file

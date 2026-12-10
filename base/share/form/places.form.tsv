@@ -1,8 +1,9 @@
-# format: master.v0.02
+# format: master.v0.03
 # The form of the table of the places (places.tsv): 1 row for each place that the scripts of base/ use, its name and
 # the place, seen from the folder of the table.
 -	form	rows
 -	list	places
+-	format-key	format
 -	columns	name
 -	columns	place
 name	of	column

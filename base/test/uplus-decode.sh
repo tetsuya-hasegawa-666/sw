@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# uplus-decode.sh -- the test of ../lib/uplus-decode.awk. Each case gives sample lines to uplus-decode.awk.
+# uplus-decode.sh -- the test of ../lib/uplus-decode.awk. Each case gives sample lines to uplus_decode.
 # Output: "ok N - CASE" or "not ok N - CASE" for each case, then "# uplus-decode.sh, not ok: none" or the number.
 # Exit status: 0 all ok / 1 a case is not ok
 set -uo pipefail
@@ -7,8 +7,8 @@ set -uo pipefail
 lib=$(place lib)
 n=0
 bad=0
-# The output of uplus-decode.awk for the bytes given (printf %b), and its exit status.
-run() { printf '%b' "$1" | LC_ALL=C awk -v BINMODE=3 -f "$lib/uplus-decode.awk"; echo "exit $?"; }
+# uplus_decode of each line of the bytes given (printf %b), and the exit status.
+run() { printf '%b' "$1" | LC_ALL=C awk -v BINMODE=3 -f "$lib/uplus-decode.awk" --source '{ print uplus_decode($0) }'; echo "exit $?"; }
 check() {
     n=$((n + 1))
     if [ "$2" = 0 ]; then echo "ok $n - $1"; else echo "not ok $n - $1"; bad=$((bad + 1)); fi

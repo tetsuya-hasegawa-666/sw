@@ -1,0 +1,21 @@
+# 場所の表（places.tsv）の form。base/ の script が使う場所ごとに 1 行で、その名前と、表の folder から見た場所を持つ。
+format: master.v0.03
+form: rows
+list: places
+format-key: format
+columns:
+- name
+- place
+keys:
+- key: name
+  of: column
+  kind: one
+  meaning: 'script が場所を引く名前。'
+  pattern: '[a-z][a-z0-9]*(-[a-z0-9]+)*'
+  unique: 'yes'
+- key: place
+  of: column
+  kind: one
+  meaning: '表の folder から見た場所。/ で終わる時は folder、それ以外は file。'
+  type: path
+  exists: file

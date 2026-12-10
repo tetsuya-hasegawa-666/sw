@@ -14,7 +14,7 @@ n=0
 bad=0
 t=$'\t'
 # A text in UTF-8 from the U+ form, so that this file stays ASCII.
-u() { printf '%s\n' "$1" | LC_ALL=C awk -v BINMODE=3 -f "$lib/uplus-decode.awk"; }
+u() { printf '%s\n' "$1" | LC_ALL=C awk -v BINMODE=3 -f "$lib/uplus-decode.awk" --source '{ print uplus_decode($0) }'; }
 
 # The first lines of the library: its comment lines, as the library of base/ holds them.
 mapfile -t head < <(LC_ALL=C awk '!/^#/ { exit } { print }' "$(place japanese)")
@@ -45,7 +45,7 @@ check "the row of the text is changed where it is, and the other rows stay" "$([
 fresh "A${t}(U+3042)"
 cmd "Ok: a (U+ sign)" "$(u '(U+8A18)(U+53F7) (U+0028)U+ (U+3068) a: b)')"
 check "ASCII stays, and ( before U+ is written so that it comes back" "$([ "$(rows "A${t}(U+3042)" "Ok: a (U+ sign)${t}(U+8A18)(U+53F7) (U+0028)U+ (U+3068) a: b)")" = 0 ]; echo $?)"
-back=$(cut -f2 "$file" | tail -1 | LC_ALL=C awk -v BINMODE=3 -f "$lib/uplus-decode.awk")
+back=$(cut -f2 "$file" | tail -1 | LC_ALL=C awk -v BINMODE=3 -f "$lib/uplus-decode.awk" --source '{ print uplus_decode($0) }')
 check "the Japanese comes back by uplus-decode.awk" "$([ "$back" = "$(u '(U+8A18)(U+53F7) (U+0028)U+ (U+3068) a: b)')" ]; echo $?)"
 
 fresh "A${t}(U+3042)" "B${t}(U+3044)" "C${t}(U+3046)"
@@ -78,6 +78,10 @@ cmd --drop "${head[0]}"
 check "--drop does not take out a first line" "$([ "$(cat "$tmp/exit")" = 1 ] && grep -qxF "FAIL $shown: no row for the text: ${head[0]}" "$tmp/err" && [ "$(rows "A${t}(U+3042)")" = 0 ]; echo $?)"
 cmd "# B" "$(u '(U+3044)')"
 check "an English text that starts with # is not written" "$([ "$(cat "$tmp/exit")" = 1 ] && grep -qx "FAIL $shown: the English text starts with #: # B" "$tmp/err" && [ "$(rows "A${t}(U+3042)")" = 0 ]; echo $?)"
+
+fresh "A${t}(U+3042)"
+cmd "B" $'\377'
+check "a Japanese text that is not UTF-8 is not written" "$([ "$(cat "$tmp/exit")" = 1 ] && grep -qxF "FAIL $shown: the Japanese text is not UTF-8" "$tmp/err" && [ "$(rows "A${t}(U+3042)")" = 0 ]; echo $?)"
 
 fresh
 cmd "A"

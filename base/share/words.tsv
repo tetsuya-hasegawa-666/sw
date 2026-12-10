@@ -1,0 +1,5 @@
+# format: words.v0.01
+# The table of the words of base/: each word, typed first on the line of an interactive bash and then Tab, becomes the
+# full path of its command, which Enter runs; bin/words.sh writes them to the settings of bash.
+# columns: word, command
+swview	../bin/view.sh

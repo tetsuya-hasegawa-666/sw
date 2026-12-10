@@ -1,0 +1,15 @@
+# base/ の form の表。各形式の form の場所を、この folder から見て持つ。
+format: forms.v0.01
+forms:
+- format: master.v0.03
+  form: form/master.form.tsv
+- format: forms.v0.01
+  form: form/forms.form.tsv
+- format: definition.v0.02
+  form: form/definition.form.tsv
+- format: japanese.v0.02
+  form: form/japanese.form.tsv
+- format: places.v0.02
+  form: form/places.form.tsv
+- format: words.v0.01
+  form: form/words.form.tsv

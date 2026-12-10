@@ -1,4 +1,4 @@
-# format: definition.v0.01
+# format: definition.v0.02
 def.v0.01	name	definition
 def.v0.01	meaning	An item is defined when its rules are kept standalone: it is read, checked and changed by this system alone, with nothing outside it.
 def.v0.01	why	A rule that needs a thing outside the system breaks when that thing changes or is missing, as on another PC.

@@ -1,4 +1,4 @@
-# format: master.v0.02
+# format: master.v0.03
 # The form of the forms: a form tells the keys of the files of 1 format. The entry - of a form
 # holds the keys of the whole form; each other entry is a key of the files of the format.
 -	list	keys
@@ -46,6 +46,7 @@ meaning	of	entry
 meaning	kind	one
 meaning	needed	yes
 meaning	meaning	What the key holds, in 1 line.
+meaning	view	japanese
 values	of	entry
 values	kind	list
 values	meaning	The values that the key may hold, 1 line for each.
@@ -96,3 +97,8 @@ kept	of	entry
 kept	kind	one
 kept	values	yes
 kept	meaning	yes when each value of the key in the file before a change is in the file after it, as a value of the same key: for a key of name, each name of an entry. It is judged when the file before is given.
+view	of	entry
+view	kind	one
+view	values	japanese
+view	values	characters
+view	meaning	How a view of a file shows each value of the key: japanese, in Japanese, by the library of the Japanese; characters, a text in the U+ form as its characters. A value of a key without it, such as a code or an id, is shown as it is.

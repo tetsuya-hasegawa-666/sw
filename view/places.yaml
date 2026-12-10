@@ -1,0 +1,19 @@
+# base/ の script が使う場所を名前で引く表。各場所はこの folder から見て、/ で終わる場所は folder である。
+format: places.v0.02
+places:
+- name: base
+  place: ../
+- name: bin
+  place: ../bin/
+- name: lib
+  place: ../lib/
+- name: forms
+  place: forms.tsv
+- name: definition
+  place: definition.tsv
+- name: japanese
+  place: ../var/japanese.tsv
+- name: view
+  place: ../../view/
+- name: words
+  place: words.tsv

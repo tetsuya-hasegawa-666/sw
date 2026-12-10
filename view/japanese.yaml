@@ -1,0 +1,305 @@
+# view の text の日本語の library。英語の text と、U+ の形の日本語。
+format: japanese.v0.02
+texts:
+- english: definition
+  japanese: '定義'
+- english: 'An item is defined when its rules are kept standalone: it is read, checked and changed by this system alone, with nothing outside it.'
+  japanese: '項目は、その規則が standalone に保たれている時に定義されている。つまり、この体系だけで読み、確かめ、変えられ、外の物を何も要しない。'
+- english: A rule that needs a thing outside the system breaks when that thing changes or is missing, as on another PC.
+  japanese: '体系の外の物を要する規則は、別の PC の時のように、その物が変わったり無かったりすると壊れる。'
+- english: A copy of this system, alone, tells on any PC what each item is and whether it keeps its rules.
+  japanese: 'この体系の写しだけで、どの PC でも、各項目が何で、その規則を守っているかが分かる。'
+- english: closed
+  japanese: '閉じている'
+- english: The references of an item, its factor and its replaced-by, name only items of this system; what an item needs from outside is written in it as its content, not pointed at.
+  japanese: '項目の参照（factor と replaced-by）は、この体系の項目だけを名指す。項目が外から要する物は、指さずに、中身としてその項目に書く。'
+- english: A reference to a thing outside the system cannot be followed on a PC where that thing is not.
+  japanese: '体系の外の物への参照は、その物が無い PC では辿れない。'
+- english: Every reference of an item is followed inside the system.
+  japanese: '項目の全ての参照を、体系の中で辿れる。'
+- english: self-described
+  japanese: '自己記述'
+- english: Each element that an item holds is itself an item of this system.
+  japanese: '項目が持つ要素は、どれもこの体系の項目である。'
+- english: An element whose meaning is not in the system is read in different ways by different readers.
+  japanese: '意味が体系の中に無い要素は、読む人によって違う意味に読まれる。'
+- english: The meaning of every element is read in the system, in the same way as any other item.
+  japanese: 'どの要素の意味も、ほかの項目と同じ形で、体系の中で読める。'
+- english: checkable
+  japanese: '検証できる'
+- english: Following the factor of any item reaches, without a loop, items of the start point, which the program of this system checks by itself.
+  japanese: 'どの項目の factor を辿っても、循環せずに、起点の項目に着く。起点の項目は、この体系の program が自分で確かめる。'
+- english: A check that never ends, or that ends at an item that nothing checks, does not tell whether an item is right.
+  japanese: '終わらない確かめや、何も確かめない項目で終わる確かめでは、項目が正しいかが分からない。'
+- english: Each item is judged PASS or FAIL by following its factor to the end.
+  japanese: '各項目は、その factor を終わりまで辿る事で、PASS か FAIL かを判定できる。'
+- english: maintainable
+  japanese: '維持できる'
+- english: An item is added, changed or retired only by the command of this system, which keeps every id and runs the check after each change.
+  japanese: '項目を足す、変える、やめるのは、この体系の command だけで行う。command は全ての id を残し、変えるたびに確かめを流す。'
+- english: A file that is changed by hand, or that loses an id, breaks the references to it without a sign.
+  japanese: '手で変えた file や、id を失った file は、その項目への参照を、知らせ無しに壊す。'
+- english: After each change the system keeps its rules, and every reference stays true.
+  japanese: '変えるたびに、体系は規則を守ったままで、全ての参照が正しいままになる。'
+- english: id
+  japanese: ID
+- english: 'The code of an item: the first value of each of its lines, held by no other item, never changed, and never given to another item, even when the item is retired.'
+  japanese: '項目の code。項目の各行の 1 つ目の値で、ほかの項目は持たない。変えず、項目をやめた後も、ほかの項目に付けない。'
+- english: A reference has to stay true when the name, the place or the meaning of an item changes.
+  japanese: '項目の名前、場所、意味が変わっても、参照は正しいままでなければならない。'
+- english: An item is found by 1 code, in all of this system, for all its life.
+  japanese: '項目は、この体系の全体で、その一生の間、1 つの code で見つかる。'
+- english: name
+  japanese: '名前'
+- english: 'What an item is called: English words of small letters and digits joined by -, without short forms of words.'
+  japanese: '項目の呼び名。小文字と数字の英語の語を - でつなぎ、語を略さない。'
+- english: A person and an AI find an item and speak of it by its name, which the code does not tell.
+  japanese: '人と AI は、code では分からない名前で、項目を探し、項目について話す。'
+- english: An item is called by 1 name that no other item has.
+  japanese: '項目は、ほかの項目が持たない 1 つの名前で呼ばれる。'
+- english: meaning
+  japanese: '意味'
+- english: What the item is, in 1 line of English.
+  japanese: 'その項目が何かを、英語の 1 行で言う。'
+- english: Without it, the reason, the capability or the checks of an item would have to tell what it is, and their meanings would be mixed.
+  japanese: 'これが無いと、理由、キャパビリティ、確かめが、項目が何かを言わなければならず、それらの意味が混ざる。'
+- english: A reader knows what an item is from 1 line.
+  japanese: '読む人は、1 行で項目が何かを知る。'
+- english: why
+  japanese: '理由'
+- english: 'Why the item has to be defined: what goes wrong without it, in 1 line of English.'
+  japanese: 'その項目を定義しなければならない理由。それが無いと何がまずいかを、英語の 1 行で言う。'
+- english: An item whose reason is not told cannot be judged still needed or not, and is kept or removed by chance.
+  japanese: '理由が言われていない項目は、まだ要るかを判定できず、たまたま残されたり消されたりする。'
+- english: Whether an item is still needed is judged by its reason.
+  japanese: '項目がまだ要るかを、その理由で判定できる。'
+- english: capability
+  japanese: 'キャパビリティ'
+- english: What becomes possible once the item is defined, in 1 line of English.
+  japanese: '項目が定義されると何ができるようになるかを、英語の 1 行で言う。'
+- english: Without it, a reader cannot tell what is lost when the item is changed or retired.
+  japanese: 'これが無いと、読む人は、項目を変えたりやめたりした時に何を失うかが分からない。'
+- english: What a change or a retirement of an item takes away is seen before it is done.
+  japanese: '項目を変える事ややめる事で失う物が、行う前に分かる。'
+- english: factor
+  japanese: 'ファクター'
+- english: The ids of the items that are checked to tell that the item is rightly defined, 1 on each line; an item of the start point has none.
+  japanese: 'その項目が正しく定義されている事を言うために確かめる項目の id。1 行に 1 つ。起点の項目は持たない。'
+- english: An item whose checks are not named cannot be judged rightly defined or not.
+  japanese: '確かめが名指されていない項目は、正しく定義されているかを判定できない。'
+- english: Whether an item is rightly defined is judged by following its factor.
+  japanese: '項目が正しく定義されているかを、その factor を辿って判定できる。'
+- english: state
+  japanese: 'ステート'
+- english: 'Where the item stands: proposed, not decided by the admin yet; adopted, decided; or retired, no longer used and kept so that its id is not given again.'
+  japanese: '項目の今の位置。提案（proposed。admin がまだ決めていない）、採用（adopted。決めた）、廃止（retired。もう使わず、id をまた付けないように残す）のどれか。'
+- english: Without it, a proposal is taken for a rule, and a retired item is removed and its id given again.
+  japanese: 'これが無いと、案が規則と取られ、やめた項目が消されて、その id がまた付けられる。'
+- english: The items in force are told apart from the proposals and from the retired items.
+  japanese: '効いている項目を、案とやめた項目から分けられる。'
+- english: replaced-by
+  japanese: '後継'
+- english: The id of the item that takes the place of a retired item, given only when the item is retired and another item takes its place.
+  japanese: 'やめた項目の代わりになる項目の id。項目をやめ、ほかの項目が代わる時だけ書く。'
+- english: A reference to a retired item has to be moved to the item that takes its place.
+  japanese: 'やめた項目への参照は、代わりの項目へ移さなければならない。'
+- english: A reader of a retired item finds the item in force.
+  japanese: 'やめた項目を読む人が、効いている項目を見つける。'
+- english: unique
+  japanese: '一意'
+- english: A value of the element id or name is held by 1 item only.
+  japanese: '要素 id か name の値は、1 つの項目だけが持つ。'
+- english: '2 items with the same id or the same name cannot be told apart.'
+  japanese: '同じ id か同じ名前を持つ 2 つの項目は、見分けられない。'
+- english: An id or a name finds 1 item only.
+  japanese: 'id か名前で、1 つの項目だけが見つかる。'
+- english: id-form
+  japanese: 'ID の形'
+- english: A code of 1 form is found by a script, and is not taken for a name.
+  japanese: '1 つの形の code は script で見つけられ、名前と取り違えられない。'
+- english: An id is told apart from a name, and is found with 1 pattern.
+  japanese: 'id を名前と見分け、1 つの pattern で見つけられる。'
+- english: name-form
+  japanese: '名前の形'
+- english: A name is of small letters a to z and digits, its words joined by -, and starts with a letter.
+  japanese: '名前は、小文字の a〜z と数字で、語を - でつなぎ、文字で始まる。'
+- english: A name of 1 form is read the same in a shell, in awk and in the name of a file.
+  japanese: '1 つの形の名前は、shell でも、awk でも、file の名前の中でも、同じに読まれる。'
+- english: A name is used as it is, in a command and in the name of a file.
+  japanese: '名前を、そのまま command と file の名前に使える。'
+- english: needed
+  japanese: '必須'
+- english: Each item holds name, meaning, why, capability and state once; factor on 1 line or more, but an item of the start point holds none; replaced-by on 1 line at most.
+  japanese: '各項目は、name、meaning、why、capability、state を 1 つずつ持つ。factor は 1 行以上持つが、起点の項目は持たない。replaced-by は多くて 1 行。'
+- english: An item without one of them cannot be read, judged or kept as this system says.
+  japanese: 'どれかが無い項目は、この体系の言う形で、読む事も、判定する事も、保つ事もできない。'
+- english: Every item is read in the same way.
+  japanese: 'どの項目も、同じ形で読める。'
+- english: refers
+  japanese: '参照'
+- english: A value of factor or replaced-by is the id of an item of this system.
+  japanese: 'factor か replaced-by の値は、この体系の項目の id である。'
+- english: A reference to an item that is not there cannot be followed.
+  japanese: '無い項目への参照は辿れない。'
+- english: Every reference is followed inside the system.
+  japanese: 'どの参照も、体系の中で辿れる。'
+- english: known-element
+  japanese: '定義された要素'
+- english: The element of each line, its second value, is the name of an item of this system.
+  japanese: '各行の要素（2 つ目の値）は、この体系の項目の名前である。'
+- english: An element that is not defined is read in different ways by different readers.
+  japanese: '定義されていない要素は、読む人によって違う意味に読まれる。'
+- english: Every element of the file has its meaning in the file.
+  japanese: 'file の全ての要素の意味が、その file の中に在る。'
+- english: no-loop
+  japanese: '循環しない'
+- english: Following factor from an item never comes back to an item already passed on the way.
+  japanese: '項目から factor を辿って、途中で通った項目に戻る事は無い。'
+- english: A check that comes back to where it was never ends, and tells nothing.
+  japanese: '元の所に戻る確かめは終わらず、何も分からない。'
+- english: Following factor always ends.
+  japanese: 'factor を辿る事は、必ず終わる。'
+- english: kept-ids
+  japanese: 'ID の保持'
+- english: Every id of the file before a change is in the file after it.
+  japanese: '変える前の file の全ての id が、変えた後の file に在る。'
+- english: An id that is removed breaks the references to it, and may be given again to another item.
+  japanese: '消された id は、その項目への参照を壊し、ほかの項目にまた付けられるかもしれない。'
+- english: A reference made once stays a reference to the same item.
+  japanese: '一度した参照は、同じ項目への参照のままである。'
+- english: state-values
+  japanese: 'ステートの値'
+- english: A state is 1 of the words proposed, adopted and retired.
+  japanese: 'state は、proposed（提案）、adopted（採用）、retired（廃止）のどれかの語である。'
+- english: A state of another word cannot be told to be in force or not.
+  japanese: 'ほかの語の state は、効いているかどうかが分からない。'
+- english: Whether an item is in force is read from 1 of 3 words.
+  japanese: '項目が効いているかを、3 つの語の 1 つから読める。'
+- english: file-form
+  japanese: 'file の形'
+- english: A file that is read in only 1 way gives the same items to every reader, on any PC.
+  japanese: '1 通りにしか読めない file は、どの PC でも、どの読む人にも、同じ項目を渡す。'
+- english: Any reader with a shell and awk reads the items line by line.
+  japanese: 'shell と awk を持つ読む人は誰でも、項目を 1 行ずつ読める。'
+- english: proposed
+  japanese: '提案'
+- english: 'An id is def.vN.NN, such as def.v0.01: vN is the series of the format definition in which the item is first defined, N of 1 digit or more; NN is the number of the item in its series, of 2 digits from 01 to 99 and of more digits from 100, with a 0 at its start only from 01 to 09, so that no id changes when the numbers grow. A new item takes the largest number used in its series, by retired items too, plus 1, and no number is used again. Ids are put in order by their numbers, compared as numbers.'
+  japanese: 'id は def.vN.NN の形（例 def.v0.01）。vN は項目を初めて定義した形式 definition の系で、N は 1 桁以上。NN はその系の中の項目の番号で、01〜99 は 2 桁、100 からは要るだけの桁にし、先頭の 0 は 01〜09 の時だけ付ける。番号が増えても id を変えないためである。新しい項目は、その系で使われた最大の番号（retired の項目の番号も含む）に 1 を足した番号を取り、番号は 2 度使わない。id は、番号を数として比べて並べる。'
+- english: 'The file is ASCII text with LF line ends; its first line is # format: and the name of its format, definition.vN.MM, and each line after the comments holds an id, an element and a value, separated by 1 tab.'
+  japanese: 'file は ASCII の text で、行の終わりは LF。1 行目は「# format: 」と形式の名（definition.vN.MM）で、注釈の後の各行は、id、要素、値を 1 つの tab で区切って持つ。'
+- english: format-name
+  japanese: '形式の名'
+- english: 'The name of a format is NAME.vN.MM, such as definition.v0.01: NAME is English words of small letters and digits joined by -, vN is its series and MM its revision in the series; N is 1 digit or more, and MM is 2 digits from 01 to 99 and more digits from 100, with a 0 at its start only from 01 to 09.'
+  japanese: '形式の名は NAME.vN.MM の形（例 definition.v0.01）。NAME は小文字と数字の英語の語を - でつないだ物、vN はその系、MM はその系の中の版。N は 1 桁以上、MM は 01〜99 は 2 桁、100 からは要るだけの桁にし、先頭の 0 は 01〜09 の時だけ付ける。'
+- english: A file names the form that reads it by its first line; a name without a fixed form cannot tell which form, and which change of it, the file keeps.
+  japanese: 'file は、自分を読む form を 1 行目で名指す。名が決まった形を持たないと、file がどの form と、その form のどの変更を守るのかが分からない。'
+- english: The first line of a file tells the form, and the change of the form, that the file keeps.
+  japanese: 'file の 1 行目で、その file が守る form と、form の変更が分かる。'
+- english: format-version
+  japanese: '形式の版'
+- english: 'A change of the rules of a form, the lines after its comments, gives the format a new name: in the series 0, the series of proposals, the next revision; from the series 1, a new series with the revision 01 when a file that keeps the form before may break the form after, else the next revision.'
+  japanese: 'form の規則（注釈の後の行）を変えると、形式に新しい名を付ける。提案の系である系 0 では次の版。系 1 からは、前の form を守る file が後の form を破り得る時は新しい系の版 01、そうでない時は次の版。'
+- english: When a form changes without a new name, a file is judged by rules that it was not written by, and its break is not told from a change of the rules.
+  japanese: 'form が名を変えずに変わると、file は書かれた時と違う規則で判断され、file の誤りと規則の変更の見分けが付かない。'
+- english: A change of a form is told by the name of its format, and a file keeps the form that its first line names.
+  japanese: 'form の変更が形式の名で分かり、file は 1 行目が名指す form を守る。'
+- english: file-name
+  japanese: 'file の名'
+- english: 'The name of a file tells its format and its form: a file of the format NAME.vN.MM is NAME.tsv, and its form, which the table of the forms names, is NAME.form.tsv; the master form, the form of the forms, is master.form.tsv, and is there as a form only, without a file master.tsv. The name holds no vN.MM: the first line of the file and the table hold it.'
+  japanese: 'file の名は、その形式と form を示す。形式 NAME.vN.MM の file は NAME.tsv、その form は form の表が名指す NAME.form.tsv。form の form である master form は master.form.tsv で、form としてだけ在り、file の master.tsv を持たない。名は vN.MM を持たない。それは file の 1 行目と表が持つ。'
+- english: A person knows by the name of a file the form that it keeps, and by the name of a form the files that it is for, without opening them; a vN.MM in the name would tell again what the first line tells.
+  japanese: '人は、開かずに、file の名でその file が守る form を、form の名でその form の file を知る。名に vN.MM が在ると、1 行目が示す事をもう一度示す事になる。'
+- english: The form of each file of base/, and the files of each form, are found by their names alone, and the program of this system checks the names.
+  japanese: 'base/ の各 file の form と、各 form の file が名だけで見つかり、この体系の program が名を確かめる。'
+- english: The element id, the item def.v0.06 of definition.tsv.
+  japanese: '要素 id。definition.tsv の項目 def.v0.06。'
+- english: The element name, the item def.v0.07 of definition.tsv.
+  japanese: '要素 name。definition.tsv の項目 def.v0.07。'
+- english: The element meaning, the item def.v0.08 of definition.tsv.
+  japanese: '要素 meaning。definition.tsv の項目 def.v0.08。'
+- english: The element why, the item def.v0.09 of definition.tsv.
+  japanese: '要素 why。definition.tsv の項目 def.v0.09。'
+- english: The element capability, the item def.v0.10 of definition.tsv.
+  japanese: '要素 capability。definition.tsv の項目 def.v0.10。'
+- english: The element factor, the item def.v0.11 of definition.tsv.
+  japanese: '要素 factor。definition.tsv の項目 def.v0.11。'
+- english: The element state, the item def.v0.12 of definition.tsv.
+  japanese: '要素 state。definition.tsv の項目 def.v0.12。'
+- english: The element replaced-by, the item def.v0.13 of definition.tsv.
+  japanese: '要素 replaced-by。definition.tsv の項目 def.v0.13。'
+- english: 'The form of the table of the forms (forms.tsv): 1 row for each format, its name and the place of its form, seen from the folder of the table.'
+  japanese: 'form の表（forms.tsv）の form。形式ごとに 1 行で、形式の名と、表の folder から見たその form の場所を持つ。'
+- english: The name of a format, the item def.v0.24 of definition.tsv.
+  japanese: '形式の名。definition.tsv の項目 def.v0.24。'
+- english: The place of the form of the format, seen from the folder of the table.
+  japanese: 'その形式の form の場所。表の folder から見る。'
+- english: 'The form of the library of the Japanese of the texts of the views (var/japanese.tsv): 1 row for each English text, the text and its Japanese in the U+ form.'
+  japanese: 'view の text の日本語の library（var/japanese.tsv）の form。英語の text ごとに 1 行で、その text と、U+ の形の日本語を持つ。'
+- english: An English text of a view, as the view holds it.
+  japanese: 'view の英語の text。view が持つ形のまま。'
+- english: 'The Japanese of the text in the U+ form: ASCII, each character outside ASCII as (U+XXXX) of 4 to 6 hex digits, and ( before U+ as (U+0028), which lib/uplus-decode.awk gives back.'
+  japanese: 'U+ の形の、その text の日本語。ASCII で、ASCII の外の各文字を 4〜6 桁の 16 進の (U+XXXX) に、U+ の前の ( を (U+0028) にする。lib/uplus-decode.awk が元に戻す。'
+- english: 'The form of the forms: a form tells the keys of the files of 1 format. The entry - of a form holds the keys of the whole form; each other entry is a key of the files of the format.'
+  japanese: 'form の form。form は 1 つの形式の file の key を示す。form の entry - は form 全体の key を持ち、ほかの各 entry は、その形式の file の key である。'
+- english: 'The form of the files: entries or rows. A form that does not give it is of the form entries.'
+  japanese: 'file の形。entries か rows。これを示さない form は entries の形である。'
+- english: The key under which the entries or the rows stand in the value of a file, the map that a view shows. A form without it gives keys of the entry - only.
+  japanese: 'file の値（view が示す map）の中で、entry か行が置かれる key。これが無い form は、entry - の key だけを示す。'
+- english: The key under which the name of an entry stands in the value of a file.
+  japanese: 'file の値の中で、entry の名前が置かれる key。'
+- english: The key under which the name of the format stands in the value of a file. A form without it gives no name of the format there.
+  japanese: 'file の値の中で、形式の名が置かれる key。これが無い form は、そこに形式の名を置かない。'
+- english: 'The columns of a file of the form rows, in their order: the line # columns: of the file names them so.'
+  japanese: 'rows の形の file の column を、その順に並べた物。file の行 # columns: が、そのように名指す。'
+- english: 'Where the key stands: file, in the entry -; entry, in each other entry; column, a column of a form of rows; or name, the name of each entry, which the lines of the key judge.'
+  japanese: 'key が置かれる所。file は entry - の中、entry はほかの各 entry の中、column は rows の form の column、name は各 entry の名前（key の行が名前を判定する）。'
+- english: 'How many values the key holds: one, 1 line; or list, 1 line for each value, and 1 line with an empty value for an empty list.'
+  japanese: 'key が持つ値の数。one は 1 行。list は値ごとに 1 行で、空の list は値が空の 1 行。'
+- english: yes when the entry - (of file) or each entry (of entry) must hold the key; no, or not given, when it may.
+  japanese: 'entry -（file の時）か各 entry（entry の時）が key を必ず持つ時は yes。持たなくてもよい時は no か、示さない。'
+- english: What the key holds, in 1 line.
+  japanese: 'key が持つ物を、1 行で言う。'
+- english: The values that the key may hold, 1 line for each.
+  japanese: 'key が持ち得る値。1 行に 1 つ。'
+- english: 'The type of each value: text when it is not given, number, yes-no, name or path.'
+  japanese: '各値の type。示さない時は text。ほかに number、yes-no、name、path。'
+- english: An extended regular expression of awk that each whole value matches.
+  japanese: '各値の全体が合う、awk の拡張正規表現。'
+- english: The least value of a number, or the least number of characters of another value.
+  japanese: 'number の最小の値か、ほかの値の最小の文字数。'
+- english: The most value of a number, or the most number of characters of another value.
+  japanese: 'number の最大の値か、ほかの値の最大の文字数。'
+- english: yes when the file holds each value of the key once only; entry when each entry holds each value of the key once only.
+  japanese: 'file が key の各値を 1 度だけ持つ時は yes。各 entry が key の各値を 1 度だけ持つ時は entry。'
+- english: file when each value is the name of an entry of the same file.
+  japanese: '各値が同じ file の entry の名前である時は file。'
+- english: file when each value is a place, seen from the folder of the file, that is there.
+  japanese: '各値が、file の folder から見た場所で、そこに在る時は file。'
+- english: The least number of values of a key of kind list, in each entry that holds the key.
+  japanese: 'kind が list の key の値の最小の数。その key を持つ各 entry で数える。'
+- english: no when following the values of the key, from an entry to the entry of the same file that each value names, never comes back to an entry already passed on the way.
+  japanese: 'key の値を辿って、entry から、各値が名指す同じ file の entry へ進む時、途中で通った entry に戻る事が無い時は no。'
+- english: 'yes when each value of the key in the file before a change is in the file after it, as a value of the same key: for a key of name, each name of an entry. It is judged when the file before is given.'
+  japanese: '変える前の file の key の各値が、変えた後の file に、同じ key の値として在る時は yes。name の key では、各 entry の名前。前の file を渡した時に判定する。'
+- english: 'How a view of a file shows each value of the key: japanese, in Japanese, by the library of the Japanese; characters, a text in the U+ form as its characters. A value of a key without it, such as a code or an id, is shown as it is.'
+  japanese: 'file の view が key の各値をどう示すか。japanese は、日本語の library による日本語。characters は、U+ の形の text をその文字で示す。これが無い key の値（code や id など）は、そのまま示す。'
+- english: 'The form of the table of the places (places.tsv): 1 row for each place that the scripts of base/ use, its name and the place, seen from the folder of the table.'
+  japanese: '場所の表（places.tsv）の form。base/ の script が使う場所ごとに 1 行で、その名前と、表の folder から見た場所を持つ。'
+- english: The name by which a script gets the place.
+  japanese: 'script が場所を引く名前。'
+- english: 'The place, seen from the folder of the table: a folder when it ends with /, else a file.'
+  japanese: '表の folder から見た場所。/ で終わる時は folder、それ以外は file。'
+- english: 'The table of the forms of base/: the place of the form of each format, seen from this folder.'
+  japanese: 'base/ の form の表。各形式の form の場所を、この folder から見て持つ。'
+- english: 'The table of the places that the scripts of base/ use, by name: each place is seen from this folder, and a place that ends with / is a folder.'
+  japanese: 'base/ の script が使う場所を名前で引く表。各場所はこの folder から見て、/ で終わる場所は folder である。'
+- english: 'The library of the Japanese of the texts of the views: the English text, and its Japanese in the U+ form.'
+  japanese: 'view の text の日本語の library。英語の text と、U+ の形の日本語。'
+- english: 'The form of the table of the words (words.tsv): 1 row for each word that, typed first on the line of an interactive bash and then Tab, becomes the full path of a command of base/; the word and the place of the command, seen from the folder of the table.'
+  japanese: '語の表（words.tsv）の form。対話の bash の行の始めに打って Tab を押すと base/ の command の full path になる語ごとに 1 行で、その語と、表の folder から見た command の場所を持つ。'
+- english: The word to type first on the line, before Tab.
+  japanese: '行の始めに、Tab の前に打つ語。'
+- english: The place of the command that the word becomes, seen from the folder of the table.
+  japanese: '語がなる command の場所。表の folder から見る。'
+- english: 'The table of the words of base/: each word, typed first on the line of an interactive bash and then Tab, becomes the full path of its command, which Enter runs; bin/words.sh writes them to the settings of bash.'
+  japanese: 'base/ の語の表。各語は、対話の bash の行の始めに打って Tab を押すと、その command の full path になり、Enter で動く。bin/words.sh がこれらを bash の設定に書く。'

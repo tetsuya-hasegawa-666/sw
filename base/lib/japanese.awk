@@ -1,55 +1,69 @@
-# japanese.awk -- gives a YAML text, the view of bin/view.sh, in Japanese, with the texts of a library. Run with
-# LC_ALL=C.
-# Variables: MODE  text: print the YAML with its texts in Japanese
-#                  missing: print "NAME:LINE<TAB>text" for each text that needs Japanese and has none in the library
-#                  used: print each text of the library that the YAML holds, once
-#            NAME  the name of the YAML as it is printed (MODE missing)
-# Input: the first file is the library, decoded: lines "English text<TAB>Japanese text" (a line without a tab, such
-#        as a comment line, is no row); the second is the YAML.
-# A text is the words of a comment line, or the value of a key, without its single quotes ('' is '); what stands
-# before it stays as it is. A text needs Japanese when it is in a comment line and holds a letter, or when it is a
-# value that holds a space and is no [ ] list. A text that needs none is still given in Japanese when the library has
-# it. A value in Japanese stands between single quotes, so that the line stays YAML.
+# japanese.awk -- gives the lines of the YAML of a view in Japanese, by the library of the Japanese. It holds functions
+# only: read it with -f after uplus-decode.awk and before the program that uses it. Run with LC_ALL=C.
+#   japanese_read(FILE)    reads the library FILE: each row "English text<TAB>Japanese text in the U+ form"; a line
+#                          without a tab, or that starts with #, is no row. 0 when FILE cannot be read
+#   japanese_keys(JA, CH)  the keys of the YAML, each list of names separated by spaces: the values of the keys JA are
+#                          given in Japanese, and those of the keys CH, in the U+ form, as their characters
+#   japanese_line(LINE)    LINE as the view shows it: a comment line with its words in Japanese, when they hold a
+#                          letter; a value of a key of JA in Japanese; a value of a key of CH as its characters; any
+#                          other line as it is. A value is that of "KEY: VALUE" or "- KEY: VALUE", or of "- VALUE"
+#                          of a list under a line "KEY:", without its single quotes ('' is '); a value that changes
+#                          stands between single quotes ('' for '), so that the line stays YAML. JAPANESE_NEED is the
+#                          text that needs Japanese and has none in the library, else empty; JAPANESE_USED[TEXT] is 1
+#                          for each text of the library that is given in Japanese
 # The test: ../test/japanese.sh.
 
-function unit(u, need) {
-    if (u in ja) {
-        if (MODE == "used" && !(u in seen)) { seen[u] = 1; print u }
-        return ja[u]
+function japanese_read(file,    line, r, t) {
+    while ((r = (getline line < file)) > 0) {
+        sub(/\r$/, "", line)
+        t = index(line, "\t")
+        if (t > 1 && t < length(line) && line !~ /^#/) JAPANESE[substr(line, 1, t - 1)] = uplus_decode(substr(line, t + 1))
     }
-    if (need && MODE == "missing" && !(u in seen)) { seen[u] = 1; print AT "\t" u }
+    close(file)
+    return r == 0
+}
+
+function japanese_keys(ja, ch,    n, k, i) {
+    n = split(ja, k, " ")
+    for (i = 1; i <= n; i++) JAPANESE_JA[k[i]] = 1
+    n = split(ch, k, " ")
+    for (i = 1; i <= n; i++) JAPANESE_CH[k[i]] = 1
+}
+
+# The text u in Japanese, or u when the library has none; need: u needs Japanese.
+function japanese_text(u, need) {
+    if (u in JAPANESE) { JAPANESE_USED[u] = 1; return JAPANESE[u] }
+    if (need) JAPANESE_NEED = u
     return u
 }
 
-function out(s) { if (MODE == "text") print s }
-
-function yaml(line,    p, v, inner, t) {
+function japanese_line(line,    p, v, k, at, inner, t) {
+    JAPANESE_NEED = ""
     if (match(line, /^[ \t]*#[ ]?/)) {
         p = substr(line, 1, RLENGTH)
         v = substr(line, RLENGTH + 1)
-        out(p unit(v, v ~ /[A-Za-z]/))
-        return
+        return p japanese_text(v, v ~ /[A-Za-z]/)
     }
-    if (!match(line, /^[ \t]*(- )?[A-Za-z][A-Za-z0-9-]*: /)) { out(line); return }
-    p = substr(line, 1, RLENGTH)
-    v = substr(line, RLENGTH + 1)
+    if (match(line, /^ *(- )?[A-Za-z][A-Za-z0-9-]*:( |$)/)) {
+        p = substr(line, 1, RLENGTH)
+        k = p
+        sub(/^ *(- )?/, "", k)
+        sub(/:( |)$/, "", k)
+        at = RLENGTH - length(k) - (p ~ / $/ ? 2 : 1)
+        if (p !~ / $/) { JAPANESE_LIST = k; JAPANESE_AT = at; return line }
+        if (at <= JAPANESE_AT) JAPANESE_LIST = ""
+        v = substr(line, RLENGTH + 1)
+    } else if (JAPANESE_LIST != "" && match(line, /^ *- /) && RLENGTH - 2 == JAPANESE_AT) {
+        p = substr(line, 1, RLENGTH)
+        k = JAPANESE_LIST
+        v = substr(line, RLENGTH + 1)
+    } else return line
     inner = v
     if (v ~ /^'.*'$/) { inner = substr(v, 2, length(v) - 2); gsub(/''/, "'", inner) }
-    t = unit(inner, inner ~ / / && v !~ /^\[/)
-    if (t == inner) { out(line); return }
+    if (k in JAPANESE_JA) t = japanese_text(inner, inner != "")
+    else if (k in JAPANESE_CH) t = uplus_decode(inner)
+    else return line
+    if (t == inner) return line
     gsub(/'/, "''", t)
-    out(p "'" t "'")
-}
-
-FILENAME == ARGV[1] {
-    sub(/\r$/, "")
-    t = index($0, "\t")
-    if (t) ja[substr($0, 1, t - 1)] = substr($0, t + 1)
-    next
-}
-
-{
-    sub(/\r$/, "")
-    AT = NAME ":" FNR
-    yaml($0)
+    return p "'" t "'"
 }

@@ -1,4 +1,4 @@
-# format: master.v0.02
+# format: master.v0.03
 -	list	items
 -	name	id
 -	format-key	format
@@ -13,21 +13,25 @@ name	needed	yes
 name	meaning	The element name, the item def.v0.07 of definition.tsv.
 name	unique	yes
 name	pattern	[a-z][a-z0-9]*(-[a-z0-9]+)*
+name	view	japanese
 meaning	of	entry
 meaning	kind	one
 meaning	needed	yes
 meaning	meaning	The element meaning, the item def.v0.08 of definition.tsv.
 meaning	min	1
+meaning	view	japanese
 why	of	entry
 why	kind	one
 why	needed	yes
 why	meaning	The element why, the item def.v0.09 of definition.tsv.
 why	min	1
+why	view	japanese
 capability	of	entry
 capability	kind	one
 capability	needed	yes
 capability	meaning	The element capability, the item def.v0.10 of definition.tsv.
 capability	min	1
+capability	view	japanese
 factor	of	entry
 factor	kind	list
 factor	meaning	The element factor, the item def.v0.11 of definition.tsv.
@@ -41,6 +45,7 @@ state	meaning	The element state, the item def.v0.12 of definition.tsv.
 state	values	proposed
 state	values	adopted
 state	values	retired
+state	view	japanese
 replaced-by	of	entry
 replaced-by	kind	one
 replaced-by	meaning	The element replaced-by, the item def.v0.13 of definition.tsv.

@@ -1,0 +1,5 @@
+# base/ の語の表。各語は、対話の bash の行の始めに打って Tab を押すと、その command の full path になり、Enter で動く。bin/words.sh がこれらを bash の設定に書く。
+format: words.v0.01
+words:
+- word: swview
+  command: ../bin/view.sh

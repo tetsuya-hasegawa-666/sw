@@ -1,4 +1,4 @@
-# format: places.v0.01
+# format: places.v0.02
 # The table of the places that the scripts of base/ use, by name: each place is seen from this folder, and a place
 # that ends with / is a folder.
 # columns: name, place
@@ -9,3 +9,4 @@ forms	forms.tsv
 definition	definition.tsv
 japanese	../var/japanese.tsv
 view	../../view/
+words	words.tsv
