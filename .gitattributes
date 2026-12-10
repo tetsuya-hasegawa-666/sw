@@ -1,0 +1,2 @@
+# The bytes of every file are kept as they are: no change of the line ends on checkout or commit.
+* -text

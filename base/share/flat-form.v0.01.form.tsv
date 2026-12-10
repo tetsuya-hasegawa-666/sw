@@ -1,0 +1,98 @@
+# format: flat-form.v0.01
+# The form of the forms: a form tells the keys of the files of 1 format. The entry - of a form
+# holds the keys of the whole form; each other entry is a key of the files of the format.
+-	list	keys
+-	name	key
+-	format-key	format
+form	of	file
+form	kind	one
+form	meaning	The form of the files: entries or rows. A form that does not give it is of the form entries.
+form	values	entries
+form	values	rows
+list	of	file
+list	kind	one
+list	meaning	The name under which the entries or the rows stand in the records. A form without it gives keys of the entry - only.
+name	of	file
+name	kind	one
+name	meaning	The key under which the name of an entry stands in the records.
+format-key	of	file
+format-key	kind	one
+format-key	meaning	The key under which the name of the format stands in the records. A form without it gives no record of the format.
+columns	of	file
+columns	kind	list
+columns	meaning	The columns of a file of the form rows, in their order: the line # columns: of the file names them so.
+columns	min-count	1
+columns	unique	entry
+of	of	entry
+of	kind	one
+of	needed	yes
+of	meaning	Where the key stands: file, in the entry -; entry, in each other entry; column, a column of a form of rows; or name, the name of each entry, which the lines of the key judge.
+of	values	file
+of	values	entry
+of	values	column
+of	values	name
+kind	of	entry
+kind	kind	one
+kind	needed	yes
+kind	meaning	How many values the key holds: one, 1 line; or list, 1 line for each value, and 1 line with an empty value for an empty list.
+kind	values	one
+kind	values	list
+needed	of	entry
+needed	kind	one
+needed	meaning	yes when the entry - (of file) or each entry (of entry) must hold the key; no, or not given, when it may.
+needed	values	yes
+needed	values	no
+meaning	of	entry
+meaning	kind	one
+meaning	needed	yes
+meaning	meaning	What the key holds, in 1 line.
+values	of	entry
+values	kind	list
+values	meaning	The values that the key may hold, 1 line for each.
+values	min-count	1
+values	unique	entry
+type	of	entry
+type	kind	one
+type	values	text
+type	values	number
+type	values	yes-no
+type	values	name
+type	values	path
+type	meaning	The type of each value: text when it is not given, number, yes-no, name or path.
+pattern	of	entry
+pattern	kind	one
+pattern	meaning	An extended regular expression of awk that each whole value matches.
+min	of	entry
+min	kind	one
+min	type	number
+min	meaning	The least value of a number, or the least number of characters of another value.
+max	of	entry
+max	kind	one
+max	type	number
+max	meaning	The most value of a number, or the most number of characters of another value.
+unique	of	entry
+unique	kind	one
+unique	values	yes
+unique	values	entry
+unique	meaning	yes when the file holds each value of the key once only; entry when each entry holds each value of the key once only.
+refers	of	entry
+refers	kind	one
+refers	values	file
+refers	meaning	file when each value is the name of an entry of the same file.
+exists	of	entry
+exists	kind	one
+exists	values	file
+exists	meaning	file when each value is a place, seen from the folder of the file, that is there.
+min-count	of	entry
+min-count	kind	one
+min-count	type	number
+min-count	min	1
+min-count	meaning	The least number of values of a key of kind list, in each entry that holds the key.
+loop	of	entry
+loop	kind	one
+loop	values	no
+loop	meaning	no when following the values of the key, from an entry to the entry of the same file that each value names, never comes back to an entry already passed on the way.
+kept	of	entry
+kept	kind	one
+kept	values	yes
+kept	meaning	yes when each value of the key in the file before a change is in the file after it, as a value of the same key: for a key of name, each name of an entry. It is judged when the file before is given.
