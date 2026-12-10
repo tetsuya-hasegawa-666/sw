@@ -28,6 +28,8 @@
 # Usage: check.sh                      checks each file *.tsv under base/, in the order of their places
 #        check.sh FILE...              checks each FILE
 #        check.sh --before OLD FILE    checks FILE, and judges its keys of kept by the file before, OLD
+#        check.sh --candidate NEW FILE checks NEW, a text that is to take the place of FILE: as the file at the place
+#                                      of FILE, named FILE, with FILE as the file before
 # Output: "PASS FILE" on standard output for each file that keeps its form and all its values, else a line
 # "FAIL FILE:LINE: WHY" or "FAIL FILE: WHY" on standard error for each break. A file of base/ is named by its place
 # under base/, as share/NAME.tsv; a FILE as it is given. A file that breaks a rule of form.awk gives its first break
@@ -43,13 +45,19 @@ table=$(place forms)
 usage() {
     echo "Usage: check.sh [FILE...]" >&2
     echo "       check.sh --before OLD FILE" >&2
+    echo "       check.sh --candidate NEW FILE" >&2
     exit 2
 }
-before=""
+before="" as=""
 if [ "${1:-}" = --before ]; then
     [ $# -eq 3 ] || usage
     before=$2
     shift 2
+elif [ "${1:-}" = --candidate ]; then
+    [ $# -eq 3 ] || usage
+    before=$3
+    as=$3
+    set -- "$2"
 fi
 for a; do case $a in -*) usage ;; esac; done
 
@@ -62,12 +70,14 @@ else
     for a; do names+=("$a"); places+=("$(abs "$a")"); done
 fi
 [ -z "$before" ] || before=$(abs "$before")
+if [ -n "$as" ]; then names=("$as"); as=$(abs "$as"); fi
 
 prog='
 BEGIN {
     TABLE = ENVIRON["CHECK_TABLE"]
     BASE = ENVIRON["CHECK_BASE"]
     BEFORE = ENVIRON["CHECK_BEFORE"]
+    AS = ENVIRON["CHECK_AS"]
     NUMBER = "^-?[0-9]+([.][0-9]+)?$"
     PROCINFO["sorted_in"] = "@ind_str_asc"
     n = split(ENVIRON["CHECK_NAMES"], name, "\n")
@@ -77,6 +87,7 @@ BEGIN {
     while ((getline line < TABLE) > 0) if (line !~ /^#/ && split(line, c, "\t") == 2 && !(norm(dir "/" c[2]) in GIVES)) GIVES[norm(dir "/" c[2])] = c[1]
     close(TABLE)
     if (BEFORE != "") TARGET = norm(place[1])
+    if (AS != "") AS = norm(AS)
     for (i = 1; i <= n; i++) {
         p = norm(place[i])
         if (!(p in DONE)) check_file(name[i], p)
@@ -98,6 +109,9 @@ function norm(p,    n, s, i, o, m, top) {
     for (i = 2; i <= m; i++) p = p "/" o[i]
     return top p
 }
+
+# The place where the file at p stands: for a candidate (--candidate), the place of the file whose place it takes.
+function stands(p) { return (AS != "" && p == TARGET) ? AS : p }
 
 # The name of a form in the lines: its place under base/, else its place.
 function shown_of(p) { return index(p, BASE "/") == 1 ? substr(p, length(BASE) + 2) : p }
@@ -126,7 +140,7 @@ function check_file(shown, place,    f, fp, why, p, ok, nb, i) {
     if (!DONE[fp]) { fail("the form of its format " f " fails: " shown_of(fp), shown, ""); return DONE[place] = 0 }
     tree_reset()
     ok = check_values(f, shown, place) && nb <= 0
-    if (!check_name(f, shown, place)) ok = 0
+    if (!check_name(f, shown, stands(place))) ok = 0
     if (!ok) return DONE[place] = 0
     print "PASS " shown
     return 1
@@ -205,7 +219,7 @@ function check_values(f, shown, place,    line, no, dir, a, b, c, e, k, v, i, n,
     for (i = 1; i <= FORM_NKEYS[f]; i++) if (FORM_OF[f, FORM_KEY[f, i]] == "name") { namekey = FORM_KEY[f, i]; break }
     nl = keys_with(f, "loop", loops)
     kn = keys_with(f, "kept", keeps)
-    dir = place
+    dir = stands(place)
     if (!sub(/\/[^\/]*$/, "", dir)) dir = "."
     no = 0
     while ((getline line < place) > 0) {
@@ -313,6 +327,6 @@ function check_kept(f, shown, namekey, keeps, kn,    line, no, a, b, e, k, v, i,
     }
 }
 '
-CHECK_TABLE=$table CHECK_BASE=$base CHECK_BEFORE=$before CHECK_NAMES=$(printf '%s\n' "${names[@]}") \
+CHECK_TABLE=$table CHECK_BASE=$base CHECK_BEFORE=$before CHECK_AS=$as CHECK_NAMES=$(printf '%s\n' "${names[@]}") \
     CHECK_PLACES=$(printf '%s\n' "${places[@]}") \
     LC_ALL=C awk -v BINMODE=3 -f "$lib/ascii.awk" -f "$lib/tree.awk" -f "$lib/form.awk" --source "$prog"

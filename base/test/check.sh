@@ -250,5 +250,22 @@ check "an option is wrong usage" "$(code 2 && grep -qxF 'Usage: check.sh [FILE..
 cmd --before "$tmp/old.tsv"
 check "--before without 1 FILE is wrong usage" "$(code 2; echo $?)"
 
+# A candidate: a text that is to take the place of a file.
+form=("id${t}of${t}name" "id${t}kind${t}one" "id${t}description${t}The name." "id${t}kept${t}yes"); K at one type path exists file
+fresh "${form[@]}"
+y=${table%/*}/x.tsv
+printf '%s
+' "# format: x.v0.01" "a${t}at${t}${tx}" >"$y"
+printf '%s
+' "# format: x.v0.01" "a${t}at${t}${tx}" "b${t}at${t}${tx}" >"$tmp/new.txt"
+cmd --candidate "$tmp/new.txt" "$y"
+check "--candidate judges the text as the file at the place of FILE: its name, and a place seen from the folder of FILE" "$(code 0 && out "PASS $y"; echo $?)"
+printf '%s
+' "# format: x.v0.01" "b${t}at${t}none.tsv" >"$tmp/new.txt"
+cmd --candidate "$tmp/new.txt" "$y"
+check "--candidate names the breaks by FILE, with FILE as the file before" "$(fails "FAIL $y:2: the place of at is not there: none.tsv" "FAIL $y: the entry a of the file before, line 2, is not in the file"; echo $?)"
+cmd --candidate "$tmp/new.txt"
+check "--candidate without 1 FILE is wrong usage" "$(code 2; echo $?)"
+
 echo "# check.sh, not ok: ${bad/#0/none}"
 [ "$bad" = 0 ]
