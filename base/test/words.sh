@@ -31,8 +31,14 @@ fresh() {
     if [ -e "$tmp/before" ]; then cp "$tmp/before" "$rc"; fi
 }
 cmd() { HOME=$h "$command" "$@" >"$tmp/out" 2>"$tmp/err"; echo $? >"$tmp/exit"; }
-# The output of the commands in an interactive bash of the HOME, after it reads ~/.bashrc.
-probe() { HOME=$h bash --rcfile "$rc" -i -c "$1" 2>/dev/null; }
+# The output of the commands in an interactive bash of the HOME, after it reads ~/.bashrc. The commands write it to
+# a file of the test, so that the lines that a file of the settings of the PC prints at the start of an interactive
+# bash, as /etc/bash.bashrc of Ubuntu does, are not taken as their output.
+probe() {
+    rm -f "$tmp/probe"
+    HOME=$h bash --rcfile "$rc" -i -c "{ $1; } >\"$tmp/probe\"" >/dev/null 2>&1
+    cat "$tmp/probe" 2>/dev/null
+}
 # The Tab of the first word: the values that the function gives for the word, as the place COMP_CWORD of the line.
 tab() { probe "COMP_CWORD=$2; _sw_words_complete $1 $1 ''; printf '%s\n' \"\${COMPREPLY[@]}\""; }
 check() {
