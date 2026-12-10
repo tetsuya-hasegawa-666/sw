@@ -27,6 +27,7 @@ def.v0.04	capability	Each item is judged PASS or FAIL by following its factor to
 def.v0.04	factor	def.v0.18
 def.v0.04	factor	def.v0.20
 def.v0.04	factor	def.v0.24
+def.v0.04	factor	def.v0.26
 def.v0.04	state	proposed
 def.v0.05	name	maintainable
 def.v0.05	meaning	An item is added, changed or retired only by the command of this system, which keeps every id and runs the check after each change.
@@ -154,3 +155,8 @@ def.v0.25	meaning	A change of the rules of a form, the lines after its comments,
 def.v0.25	why	When a form changes without a new name, a file is judged by rules that it was not written by, and its break is not told from a change of the rules.
 def.v0.25	capability	A change of a form is told by the name of its format, and a file keeps the form that its first line names.
 def.v0.25	state	proposed
+def.v0.26	name	file-name
+def.v0.26	meaning	The name of a file tells its format and its form: a file of the format NAME.vN.MM is NAME.tsv, and its form, which the table of the forms names, is NAME.form.tsv; the master form, the form of the forms, is master.form.tsv, and is there as a form only, without a file master.tsv. The name holds no vN.MM: the first line of the file and the table hold it.
+def.v0.26	why	A person knows by the name of a file the form that it keeps, and by the name of a form the files that it is for, without opening them; a vN.MM in the name would tell again what the first line tells.
+def.v0.26	capability	The form of each file of base/, and the files of each form, are found by their names alone, and the program of this system checks the names.
+def.v0.26	state	proposed

@@ -36,6 +36,7 @@ items:
   - def.v0.18
   - def.v0.20
   - def.v0.24
+  - def.v0.26
   state: '提案'
 - id: def.v0.05
   name: '維持できる'
@@ -192,4 +193,10 @@ items:
   meaning: 'form の規則（注釈の後の行）を変えると、形式に新しい名を付ける。提案の系である系 0 では次の版。系 1 からは、前の form を守る file が後の form を破り得る時は新しい系の版 01、そうでない時は次の版。'
   why: 'form が名を変えずに変わると、file は書かれた時と違う規則で判断され、file の誤りと規則の変更の見分けが付かない。'
   capability: 'form の変更が形式の名で分かり、file は 1 行目が名指す form を守る。'
+  state: '提案'
+- id: def.v0.26
+  name: 'file の名'
+  meaning: 'file の名は、その形式と form を示す。形式 NAME.vN.MM の file は NAME.tsv、その form は form の表が名指す NAME.form.tsv。form の form である master form は master.form.tsv で、form としてだけ在り、file の master.tsv を持たない。名は vN.MM を持たない。それは file の 1 行目と表が持つ。'
+  why: '人は、開かずに、file の名でその file が守る form を、form の名でその form の file を知る。名に vN.MM が在ると、1 行目が示す事をもう一度示す事になる。'
+  capability: 'base/ の各 file の form と、各 form の file が名だけで見つかり、この体系の program が名を確かめる。'
   state: '提案'

@@ -1,7 +1,8 @@
-# format: flat-forms.v0.01
+# format: forms.v0.01
 # The table of the forms of base/: the place of the form of each format, seen from this folder.
 # columns: format, form
-flat-form.v0.01	flat-form.v0.01.form.tsv
-flat-forms.v0.01	flat-forms.v0.01.form.tsv
-definition.v0.01	definition.v0.01.form.tsv
-japanese.v0.01	japanese.v0.01.form.tsv
+master.v0.01	form/master.form.tsv
+forms.v0.01	form/forms.form.tsv
+definition.v0.01	form/definition.form.tsv
+japanese.v0.01	form/japanese.form.tsv
+places.v0.01	form/places.form.tsv

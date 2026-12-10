@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# check.sh -- checks flat text files by the forms of their formats, with tree.awk and form.awk of lib/, and judges
-# each value by the lines of its key in the form. The first line of a file gives its format; share/forms.tsv gives
-# the form of the format. A form is itself a file of the format flat-form.v0.01: the form of the forms,
-# share/flat-form.v0.01.form.tsv, tells how a form is written, and is read by itself. Before a file, the form of its
-# format is checked, and before a form, the form of the forms: each file once in a run. The values of a file whose
+# check.sh -- checks the flat text files of base/ by the forms of their formats, with tree.awk and form.awk of lib/,
+# and judges each value by the lines of its key in the form. The first line of a file gives its format; the table of
+# the forms (forms of the table of the places, lib/place.sh) gives the form of the format. A form is itself a file,
+# of the format of the master form, which tells how a form is written and is read by itself. Before a file, the form
+# of its format is checked, and before a form, the master form: each file once in a run. The values of a file whose
 # form fails are not judged.
 # form.awk judges where each key stands (of), how many values it holds (kind), the keys that are needed (needed),
 # the keys that the form does not give, and the rules of flat text. Then each value is judged by these lines:
@@ -22,21 +22,22 @@
 #              an entry already passed
 #   kept       yes, each value of the key in the file before (--before) is in the file, as a value of the same key
 # A key of name (of name) judges the names of the entries by its lines.
-# The judging of the values is that of flat-check.sh of the sw of before (2026-12-10), without its 3 lists; the rules
-# of the lines of a form, which flat-check.sh held in its code, are the form of the forms here.
-# Usage: check.sh                      checks each file *.tsv of share/ and of var/, in the order of their names
+# The name of a file of base/ tells its format (def.v0.26 of the definition): a file of the format NAME.vN.MM is
+# NAME.tsv, and a form, of a format NAME.vN.MM in the table of the forms, is NAME.form.tsv.
+# Usage: check.sh                      checks each file *.tsv under base/, in the order of their places
 #        check.sh FILE...              checks each FILE
 #        check.sh --before OLD FILE    checks FILE, and judges its keys of kept by the file before, OLD
 # Output: "PASS FILE" on standard output for each file that keeps its form and all its values, else a line
 # "FAIL FILE:LINE: WHY" or "FAIL FILE: WHY" on standard error for each break. A file of base/ is named by its place
-# under base/, as share/NAME; a FILE as it is given. A file that breaks a rule of flat text or of form.awk gives its first
+# under base/, as share/NAME.tsv; a FILE as it is given. A file that breaks a rule of flat text or of form.awk gives its first
 # break only, and its values are not judged.
 # Exit status: 0 all pass / 1 a file fails / 2 wrong usage, or awk cannot read a pattern of a form
 # The test: ../test/check.sh.
 set -euo pipefail
-base=$(cd "${0%/*}/.." && pwd)
-lib=$base/lib
-table=$base/share/forms.tsv
+. "${0%/*}/../lib/place.sh"
+base=$(place base)
+lib=$(place lib)
+table=$(place forms)
 
 usage() {
     echo "Usage: check.sh [FILE...]" >&2
@@ -54,11 +55,8 @@ for a; do case $a in -*) usage ;; esac; done
 abs() { case $1 in /*) printf '%s\n' "$1" ;; *) printf '%s\n' "$PWD/$1" ;; esac; }
 names=() places=()
 if [ $# -eq 0 ]; then
-    for dir in share var; do
-        [ -d "$base/$dir" ] || continue
-        while IFS= read -r f; do names+=("$dir/$f"); places+=("$base/$dir/$f"); done \
-            < <(find "$base/$dir" -maxdepth 1 -type f -name '*.tsv' -printf '%f\n' | LC_ALL=C sort)
-    done
+    while IFS= read -r f; do names+=("$f"); places+=("$base/$f"); done \
+        < <(find "$base" -type f -name '*.tsv' -printf '%P\n' | LC_ALL=C sort)
 else
     for a; do names+=("$a"); places+=("$(abs "$a")"); done
 fi
@@ -73,6 +71,10 @@ BEGIN {
     PROCINFO["sorted_in"] = "@ind_str_asc"
     n = split(ENVIRON["CHECK_NAMES"], name, "\n")
     split(ENVIRON["CHECK_PLACES"], place, "\n")
+    dir = TABLE
+    sub(/\/[^\/]*$/, "", dir)
+    while ((getline line < TABLE) > 0) if (line !~ /^#/ && split(line, c, "\t") == 2 && !(norm(dir "/" c[2]) in GIVES)) GIVES[norm(dir "/" c[2])] = c[1]
+    close(TABLE)
     if (BEFORE != "") TARGET = norm(place[1])
     for (i = 1; i <= n; i++) {
         p = norm(place[i])
@@ -105,7 +107,7 @@ function fail(why, shown, no) { print "FAIL " shown (no == "" ? ": " : ":" no ":
 function quote(s) { gsub(/\047/, "\047\\\047\047", s); return "\047" s "\047" }
 
 # Check the file at place, named shown: its form first. 1 when it passes.
-function check_file(shown, place,    f, fp, why, p) {
+function check_file(shown, place,    f, fp, why, p, ok) {
     DONE[place] = 1
     if (!form_read(TABLE, place)) {
         why = FORM_ERR
@@ -120,9 +122,27 @@ function check_file(shown, place,    f, fp, why, p) {
     if (!(fp in DONE)) check_file(shown_of(fp), fp)
     if (!DONE[fp]) { fail("the form of its format " f " fails: " shown_of(fp), shown, ""); return DONE[place] = 0 }
     tree_reset()
-    if (!check_values(f, shown, place)) return DONE[place] = 0
+    ok = check_values(f, shown, place)
+    if (!check_name(f, shown, place)) ok = 0
+    if (!ok) return DONE[place] = 0
     print "PASS " shown
     return 1
+}
+
+# The name of the file at place of the format f, named shown, when it is a file of base/: for a form of the table of
+# the forms, the name of the format whose form it is, without .vN.MM, then .form.tsv; for another file, the name of
+# its format without .vN.MM, then .tsv. 1 when it is so.
+function check_name(f, shown, place,    n, form, want) {
+    if (index(place, BASE "/") != 1) return 1
+    n = place
+    sub(/.*\//, "", n)
+    form = place in GIVES
+    want = form ? GIVES[place] : f
+    sub(/\.v[0-9]+\.[0-9]+$/, "", want)
+    want = want (form ? ".form.tsv" : ".tsv")
+    if (n == want) return 1
+    fail("the name of the file is not " want ", by " (form ? "the format whose form it is in " shown_of(TABLE) : "its format " f), shown, "")
+    return 0
 }
 
 # The keys of the form of f with the line prop, in the order of the form, in list; their number.

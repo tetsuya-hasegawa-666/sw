@@ -1,37 +1,38 @@
 #!/usr/bin/env bash
-# japanese-set.sh -- the test of ../bin/japanese-set.sh. Each case runs the command in a copy of base/ in a temporary
-# folder, with its own var/japanese.tsv, so that nothing of base/ is changed.
+# japanese-set.sh -- the test of ../bin/japanese-set.sh. Each case runs the command in a box (lib/box.sh) with its own
+# library of the Japanese, so that nothing of base/ is changed.
 # Output: "ok N - CASE" or "not ok N - CASE" for each case, then "# japanese-set.sh, not ok: none" or the number.
 # Exit status: 0 all ok / 1 a case is not ok
 set -uo pipefail
-here=$(cd "${0%/*}/.." && pwd)
+. "${0%/*}/../lib/place.sh"
+. "$(place lib)/box.sh"
+lib=$(place lib)
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
+BOX_TOP=$tmp
 n=0
 bad=0
 t=$'\t'
 # A text in UTF-8 from the U+ form, so that this file stays ASCII.
-u() { printf '%s\n' "$1" | LC_ALL=C awk -v BINMODE=3 -f "$here/lib/uplus-decode.awk"; }
+u() { printf '%s\n' "$1" | LC_ALL=C awk -v BINMODE=3 -f "$lib/uplus-decode.awk"; }
 
-# The first lines of the library, of the format japanese.v0.01.
-head=("# format: japanese.v0.01"
-    "# The library of the Japanese of the texts of the views: the English text, and its Japanese in the U+ form."
-    "# columns: english, japanese")
-# A copy of base/ with the first lines and the rows of japanese.tsv given as arguments.
+# The first lines of the library: its comment lines, as the library of base/ holds them.
+mapfile -t head < <(LC_ALL=C awk '!/^#/ { exit } { print }' "$(place japanese)")
+# A box with the first lines and the rows of the library given as arguments.
 fresh() {
-    rm -rf "$tmp/sw"
-    mkdir -p "$tmp/sw/base/var"
-    cp -r "$here/bin" "$here/lib" "$tmp/sw/base/"
-    printf '%s\n' "${head[@]}" >"$tmp/sw/base/var/japanese.tsv"
-    local r
-    for r; do printf '%s\n' "$r" >>"$tmp/sw/base/var/japanese.tsv"; done
+    box_new
+    file=$(box_place japanese)
+    shown=${file##*/}
+    command=$(box_place bin)/japanese-set.sh
+    mkdir -p "${file%/*}"
+    printf '%s\n' "${head[@]}" "$@" >"$file"
 }
-cmd() { "$tmp/sw/base/bin/japanese-set.sh" "$@" >"$tmp/out" 2>"$tmp/err"; echo $? >"$tmp/exit"; }
+cmd() { "$command" "$@" >"$tmp/out" 2>"$tmp/err"; echo $? >"$tmp/exit"; }
 check() {
     n=$((n + 1))
     if [ "$2" = 0 ]; then echo "ok $n - $1"; else echo "not ok $n - $1"; bad=$((bad + 1)); fi
 }
-rows() { printf '%s\n' "${head[@]}" "$@" | cmp -s - "$tmp/sw/base/var/japanese.tsv"; echo $?; }
+rows() { printf '%s\n' "${head[@]}" "$@" | cmp -s - "$file"; echo $?; }
 
 fresh
 cmd "Hello" "$(u '(U+3053)(U+3093)(U+306B)(U+3061)(U+306F)')"
@@ -44,7 +45,7 @@ check "the row of the text is changed where it is, and the other rows stay" "$([
 fresh "A${t}(U+3042)"
 cmd "Ok: a (U+ sign)" "$(u '(U+8A18)(U+53F7) (U+0028)U+ (U+3068) a: b)')"
 check "ASCII stays, and ( before U+ is written so that it comes back" "$([ "$(rows "A${t}(U+3042)" "Ok: a (U+ sign)${t}(U+8A18)(U+53F7) (U+0028)U+ (U+3068) a: b)")" = 0 ]; echo $?)"
-back=$(cut -f2 "$tmp/sw/base/var/japanese.tsv" | tail -1 | LC_ALL=C awk -v BINMODE=3 -f "$here/lib/uplus-decode.awk")
+back=$(cut -f2 "$file" | tail -1 | LC_ALL=C awk -v BINMODE=3 -f "$lib/uplus-decode.awk")
 check "the Japanese comes back by uplus-decode.awk" "$([ "$back" = "$(u '(U+8A18)(U+53F7) (U+0028)U+ (U+3068) a: b)')" ]; echo $?)"
 
 fresh "A${t}(U+3042)" "B${t}(U+3044)" "C${t}(U+3046)"
@@ -53,30 +54,30 @@ check "--drop takes out the rows" "$([ "$(cat "$tmp/exit")" = 0 ] && [ "$(rows "
 
 fresh "A${t}(U+3042)"
 cmd --drop "A" "Z"
-check "--drop of a text without a row is not written" "$([ "$(cat "$tmp/exit")" = 1 ] && grep -qx 'FAIL japanese.tsv: no row for the text: Z' "$tmp/err" && [ "$(rows "A${t}(U+3042)")" = 0 ]; echo $?)"
+check "--drop of a text without a row is not written" "$([ "$(cat "$tmp/exit")" = 1 ] && grep -qx "FAIL $shown: no row for the text: Z" "$tmp/err" && [ "$(rows "A${t}(U+3042)")" = 0 ]; echo $?)"
 
 fresh "A${t}(U+3042)"
 cmd "$(u '(U+FF21)')" "$(u '(U+3042)')"
-check "an English text that is not ASCII is not written" "$([ "$(cat "$tmp/exit")" = 1 ] && grep -q '^FAIL japanese.tsv: the English text is not ASCII' "$tmp/err" && [ "$(rows "A${t}(U+3042)")" = 0 ]; echo $?)"
+check "an English text that is not ASCII is not written" "$([ "$(cat "$tmp/exit")" = 1 ] && grep -q "^FAIL $shown: the English text is not ASCII" "$tmp/err" && [ "$(rows "A${t}(U+3042)")" = 0 ]; echo $?)"
 
 fresh "A${t}(U+3042)"
 cmd "B${t}x" "$(u '(U+3044)')"
-check "a value with a tab is not written" "$([ "$(cat "$tmp/exit")" = 1 ] && grep -qx 'FAIL japanese.tsv: a value is 1 line without a tab' "$tmp/err" && [ "$(rows "A${t}(U+3042)")" = 0 ]; echo $?)"
+check "a value with a tab is not written" "$([ "$(cat "$tmp/exit")" = 1 ] && grep -qx "FAIL $shown: a value is 1 line without a tab" "$tmp/err" && [ "$(rows "A${t}(U+3042)")" = 0 ]; echo $?)"
 
 fresh "A${t}(U+3042)"
 cmd "B" ""
-check "an empty value is not written" "$([ "$(cat "$tmp/exit")" = 1 ] && grep -qx 'FAIL japanese.tsv: a value is empty' "$tmp/err" && [ "$(rows "A${t}(U+3042)")" = 0 ]; echo $?)"
+check "an empty value is not written" "$([ "$(cat "$tmp/exit")" = 1 ] && grep -qx "FAIL $shown: a value is empty" "$tmp/err" && [ "$(rows "A${t}(U+3042)")" = 0 ]; echo $?)"
 
 fresh
-rm "$tmp/sw/base/var/japanese.tsv"
+rm "$file"
 cmd "A" "$(u '(U+3042)')"
-check "the file is made with its first lines when it is not there" "$([ "$(cat "$tmp/exit")" = 0 ] && [ "$(rows "A${t}(U+3042)")" = 0 ]; echo $?)"
+check "a library that is not there is not made" "$([ "$(cat "$tmp/exit")" = 1 ] && grep -qx "FAIL $shown: the library is not there: $file" "$tmp/err" && [ ! -e "$file" ]; echo $?)"
 
 fresh "A${t}(U+3042)"
-cmd --drop "# format: japanese.v0.01"
-check "--drop does not take out a first line" "$([ "$(cat "$tmp/exit")" = 1 ] && grep -qx 'FAIL japanese.tsv: no row for the text: # format: japanese.v0.01' "$tmp/err" && [ "$(rows "A${t}(U+3042)")" = 0 ]; echo $?)"
+cmd --drop "${head[0]}"
+check "--drop does not take out a first line" "$([ "$(cat "$tmp/exit")" = 1 ] && grep -qxF "FAIL $shown: no row for the text: ${head[0]}" "$tmp/err" && [ "$(rows "A${t}(U+3042)")" = 0 ]; echo $?)"
 cmd "# B" "$(u '(U+3044)')"
-check "an English text that starts with # is not written" "$([ "$(cat "$tmp/exit")" = 1 ] && grep -qx 'FAIL japanese.tsv: the English text starts with #: # B' "$tmp/err" && [ "$(rows "A${t}(U+3042)")" = 0 ]; echo $?)"
+check "an English text that starts with # is not written" "$([ "$(cat "$tmp/exit")" = 1 ] && grep -qx "FAIL $shown: the English text starts with #: # B" "$tmp/err" && [ "$(rows "A${t}(U+3042)")" = 0 ]; echo $?)"
 
 fresh
 cmd "A"

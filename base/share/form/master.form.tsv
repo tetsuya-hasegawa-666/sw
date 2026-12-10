@@ -1,4 +1,4 @@
-# format: flat-form.v0.01
+# format: master.v0.01
 # The form of the forms: a form tells the keys of the files of 1 format. The entry - of a form
 # holds the keys of the whole form; each other entry is a key of the files of the format.
 -	list	keys

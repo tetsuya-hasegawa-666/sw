@@ -1,20 +1,29 @@
 #!/usr/bin/env bash
-# check.sh -- the test of ../bin/check.sh. Each case runs the command in a copy of base/ in a temporary folder, with
-# the form of the forms of share/, a sample table of the forms, a sample form x.v0.01 and a file x.tsv of it, so that
-# nothing of base/ is changed.
+# check.sh -- the test of ../bin/check.sh. Each case runs the command in a box (lib/box.sh) with the master form and
+# the forms of the 2 tables of base/, a sample table of the forms, a sample form x.v0.01 and a file x.tsv of it, so
+# that nothing of base/ is changed.
 # Output: "ok N - CASE" or "not ok N - CASE" for each case, then "# check.sh, not ok: none" or the number.
 # Exit status: 0 all ok / 1 a case is not ok
 set -uo pipefail
-here=$(cd "${0%/*}/.." && pwd)
+. "${0%/*}/../lib/place.sh"
+. "$(place lib)/box.sh"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
+BOX_TOP=$tmp
 n=0
 bad=0
 t=$'\t'
-fof=$tmp/sw/base/share/flat-form.v0.01.form.tsv
-table=$tmp/sw/base/share/forms.tsv
-fx=$tmp/sw/base/share/x.v0.01.form.tsv
 x=$tmp/x.tsv
+# The table of the forms of base/, the form of a format in it, and the format that the first line of a file gives.
+forms=$(place forms)
+form_of() { LC_ALL=C awk -F '\t' -v f="$1" '!/^#/ && $1 == f { print $2 }' "$forms"; }
+format_of() { sed -n '1s/^# format: //p' "$1"; }
+# The formats of the table of the forms, of the table of the places, and of the master form; the pattern of the name
+# of a format, by the form of the table of the forms.
+ft=$(format_of "$forms")
+fp=$(format_of "$PLACES")
+fm=$(format_of "${forms%/*}/$(form_of "$ft")")
+pattern=$(LC_ALL=C awk -F '\t' '$1 == "format" && $2 == "pattern" { print $3 }' "${forms%/*}/$(form_of "$ft")")
 
 # The lines of a key of the sample form: K NAME KIND [LINE VALUE]...
 form=()
@@ -24,22 +33,31 @@ K() {
     form+=("$k${t}of${t}entry" "$k${t}kind${t}$kind" "$k${t}meaning${t}A key.")
     while [ $# -ge 2 ]; do form+=("$k${t}$1${t}$2"); shift 2; done
 }
-# A copy of base/ with the form of the forms, the form of the table, the sample table, and the sample form x.v0.01
-# with the lines given as arguments after those of its entry -.
+# A box with the places that the command uses (base, bin, lib and forms), the master form, the forms of the 2 tables,
+# a sample table of their forms and of the sample form x.v0.01 beside the master form, and the sample form with the
+# lines given as arguments after those of its entry -. The names of the forms and of the table, as the command shows
+# them: mshown, xshown and tshown.
 fresh() {
-    rm -rf "$tmp/sw" "$tmp/data"
-    mkdir -p "$tmp/sw/base/share" "$tmp/data"
-    cp -r "$here/bin" "$here/lib" "$tmp/sw/base/"
-    cp "$here/share/flat-form.v0.01.form.tsv" "$here/share/flat-forms.v0.01.form.tsv" "$tmp/sw/base/share/"
-    printf '%s\n' "# format: flat-forms.v0.01" "# columns: format, form" "flat-form.v0.01${t}flat-form.v0.01.form.tsv" \
-        "flat-forms.v0.01${t}flat-forms.v0.01.form.tsv" "x.v0.01${t}x.v0.01.form.tsv" >"$table"
-    printf '%s\n' "# format: flat-form.v0.01" "-${t}list${t}items" "-${t}name${t}id" "$@" >"$fx"
+    local f
+    box_new
+    LC_ALL=C awk -F '\t' '/^#/ || $1 == "base" || $1 == "bin" || $1 == "lib" || $1 == "forms"' "$PLACES" >"$(box_of "$PLACES")"
+    table=$(box_place forms)
+    for f in "$fm" "$ft" "$fp"; do box_copy "${forms%/*}/$(form_of "$f")"; done
+    fof=$(box_of "${forms%/*}/$(form_of "$fm")")
+    fx=${fof%/*}/x.form.tsv
+    tx=$(realpath -ms --relative-to="${table%/*}" "$fx")
+    mshown=$(realpath -ms --relative-to="$BOX" "$fof")
+    xshown=$(realpath -ms --relative-to="$BOX" "$fx")
+    tshown=$(realpath -ms --relative-to="$BOX" "$table")
+    { sed -n '/^#/p' "$forms"; printf '%s\n' "$fm${t}$(form_of "$fm")" "$ft${t}$(form_of "$ft")" "$fp${t}$(form_of "$fp")" "x.v0.01${t}$tx"; } >"$table"
+    printf '%s\n' "# format: $fm" "-${t}list${t}items" "-${t}name${t}id" "$@" >"$fx"
+    command=$(box_place bin)/check.sh
 }
 # The file x.tsv of the format x.v0.01 with the lines given as arguments.
 data() { printf '%s\n' "# format: x.v0.01" "$@" >"$x"; }
 # The number of the line LINE of the file FILE.
 at() { grep -nxF -e "$2" "$1" | head -1 | cut -d: -f1; }
-cmd() { "$tmp/sw/base/bin/check.sh" "$@" >"$tmp/out" 2>"$tmp/err"; echo $? >"$tmp/exit"; }
+cmd() { "$command" "$@" >"$tmp/out" 2>"$tmp/err"; echo $? >"$tmp/exit"; }
 check() {
     n=$((n + 1))
     if [ "$2" = 0 ]; then echo "ok $n - $1"; else echo "not ok $n - $1"; bad=$((bad + 1)); fi
@@ -54,59 +72,59 @@ size=("size${t}of${t}entry" "size${t}kind${t}one" "size${t}needed${t}yes" "size$
 
 # The forms.
 fresh "${size[@]}"
-mkdir -p "$tmp/sw/base/var"
-printf '%s\n' "# format: x.v0.01" "a${t}size${t}small" >"$tmp/sw/base/var/v.tsv"
+printf '%s\n' "# format: x.v0.01" "a${t}size${t}small" >"${table%/*}/x.tsv"
 cmd
-check "with no FILE, each file of share/ and var/ passes in the order of their names, the form of the forms by itself" "$(code 0 && [ "$(cat "$tmp/out")" = "$(printf 'PASS %s\n' share/flat-form.v0.01.form.tsv share/flat-forms.v0.01.form.tsv share/forms.tsv share/x.v0.01.form.tsv var/v.tsv)" ] && [ ! -s "$tmp/err" ]; echo $?)"
+expect=$(find "$BOX" -type f -name '*.tsv' -printf '%P\n' | LC_ALL=C sort | grep -vxF "$mshown" | sed 's/^/PASS /')
+check "with no FILE, each file under base/ passes once in the order of their places, a form before the files of its format, the master form by itself first" "$(code 0 && [ "$(cat "$tmp/out")" = "PASS $mshown"$'\n'"$expect" ] && [ ! -s "$tmp/err" ]; echo $?)"
 
 fresh "${size[@]}"
-printf '%s\n' "x-v1${t}x.v0.01.form.tsv" "z.v0.01${t}none.form.tsv" >>"$table"
+printf '%s\n' "x.v1${t}$tx" "z.v0.01${t}${tx%/*}/none.form.tsv" >>"$table"
 cmd
-check "a format of the table that is not NAME.vN.MM fails" "$(code 1 && err "FAIL share/forms.tsv:6: the value of format does not match its pattern [a-z][a-z0-9]*(-[a-z0-9]+)*\.v[0-9]+\.(0[1-9]|[1-9][0-9]+): x-v1"; echo $?)"
-check "a form of the table that is not there fails" "$(err "FAIL share/forms.tsv:7: the place of form is not there: none.form.tsv"; echo $?)"
+check "a format of the table that is not NAME.vN.MM fails" "$(code 1 && err "FAIL $tshown:$(at "$table" "x.v1${t}$tx"): the value of format does not match its pattern $pattern: x.v1"; echo $?)"
+check "a form of the table that is not there fails" "$(err "FAIL $tshown:$(at "$table" "z.v0.01${t}${tx%/*}/none.form.tsv"): the place of form is not there: ${tx%/*}/none.form.tsv"; echo $?)"
 
 fresh "${size[@]}"
 no=$(at "$fof" "kind${t}needed${t}yes")
 sed -i "s/^kind${t}needed${t}yes\$/kind${t}neede${t}yes/" "$fof"
 cmd
-check "a break of the form of the forms is found by itself" "$(code 1 && err "FAIL share/flat-form.v0.01.form.tsv:$no: neede is not a key of an entry in the form"; echo $?)"
-check "a form whose form fails is not judged" "$(err "FAIL share/x.v0.01.form.tsv: the form of its format flat-form.v0.01 fails: share/flat-form.v0.01.form.tsv"; echo $?)"
+check "a break of the master form is found by itself" "$(code 1 && err "FAIL $mshown:$no: neede is not a key of an entry in the form"; echo $?)"
+check "a form whose form fails is not judged" "$(err "FAIL $xshown: the form of its format $fm fails: $mshown"; echo $?)"
 
 fresh "${size[@]}" "size${t}neede${t}yes"
 cmd
-check "a key that the form of the forms does not give fails, with its line" "$(code 1 && err "FAIL share/x.v0.01.form.tsv:$(at "$fx" "size${t}neede${t}yes"): neede is not a key of an entry in the form"; echo $?)"
-check "a file that fails does not stop the others" "$(out 'PASS share/flat-form.v0.01.form.tsv'; echo $?)"
+check "a key that the master form does not give fails, with its line" "$(code 1 && err "FAIL $xshown:$(at "$fx" "size${t}neede${t}yes"): neede is not a key of an entry in the form"; echo $?)"
+check "a file that fails does not stop the others" "$(out "PASS $mshown"; echo $?)"
 
 fresh "${size[@]:0:3}"
 cmd
-check "a key of a form without the needed key meaning fails" "$(code 1 && err 'FAIL share/x.v0.01.form.tsv:4: size has no key meaning'; echo $?)"
+check "a key of a form without the needed key meaning fails" "$(code 1 && err "FAIL $xshown:4: size has no key meaning"; echo $?)"
 
 fresh "${size[@]:0:2}" "size${t}kind${t}list" "${size[@]:3}"
 cmd
-check "a key of kind one that is given twice fails" "$(code 1 && err 'FAIL share/x.v0.01.form.tsv:6: kind holds 1 value, and is given again'; echo $?)"
+check "a key of kind one that is given twice fails" "$(code 1 && err "FAIL $xshown:6: kind holds 1 value, and is given again"; echo $?)"
 
 fresh "${size[@]}" "size${t}unique${t}maybe"
 data "a${t}size${t}small"
 cmd "$x"
-check "a line of a form whose value is not 1 of its values fails, and the files of its format are not judged" "$(code 1 && err "FAIL share/x.v0.01.form.tsv:$(at "$fx" "size${t}unique${t}maybe"): the value of unique is not 1 of its values (yes, entry): maybe" && err "FAIL $x: the form of its format x.v0.01 fails: share/x.v0.01.form.tsv"; echo $?)"
+check "a line of a form whose value is not 1 of its values fails, and the files of its format are not judged" "$(code 1 && err "FAIL $xshown:$(at "$fx" "size${t}unique${t}maybe"): the value of unique is not 1 of its values (yes, entry): maybe" && err "FAIL $x: the form of its format x.v0.01 fails: $xshown"; echo $?)"
 
 fresh "${size[@]}" "size${t}min${t}many"
 cmd
-check "a line min of a form that is not a number fails" "$(code 1 && err "FAIL share/x.v0.01.form.tsv:$(at "$fx" "size${t}min${t}many"): the value of min is not of the type number: many"; echo $?)"
+check "a line min of a form that is not a number fails" "$(code 1 && err "FAIL $xshown:$(at "$fx" "size${t}min${t}many"): the value of min is not of the type number: many"; echo $?)"
 
 fresh "${size[@]}" "size${t}values${t}small"
 cmd
-check "a value given twice in the lines values of a key fails" "$(code 1 && err "FAIL share/x.v0.01.form.tsv:$(grep -nxF "size${t}values${t}small" "$fx" | tail -1 | cut -d: -f1): the value of values is in the line $(at "$fx" "size${t}values${t}small") too, and it is unique in the entry: small"; echo $?)"
+check "a value given twice in the lines values of a key fails" "$(code 1 && err "FAIL $xshown:$(grep -nxF "size${t}values${t}small" "$fx" | tail -1 | cut -d: -f1): the value of values is in the line $(at "$fx" "size${t}values${t}small") too, and it is unique in the entry: small"; echo $?)"
 
 fresh "-${t}form${t}row" "${size[@]}"
 cmd
-check "a form that is not entries or rows fails" "$(code 1 && err 'FAIL share/x.v0.01.form.tsv:4: the value of form is not 1 of its values (entries, rows): row'; echo $?)"
+check "a form that is not entries or rows fails" "$(code 1 && err "FAIL $xshown:4: the value of form is not 1 of its values (entries, rows): row"; echo $?)"
 
 # The files, and the lines of their keys.
 fresh "${size[@]}"
 data "a${t}size${t}small"
 cmd "$x"
-check "a FILE is checked after the form of the forms and its form, each once, and named as it is given" "$(code 0 && [ "$(cat "$tmp/out")" = "PASS share/flat-form.v0.01.form.tsv"$'\n'"PASS share/x.v0.01.form.tsv"$'\n'"PASS $x" ]; echo $?)"
+check "a FILE is checked after the master form and its form, each once, and named as it is given" "$(code 0 && [ "$(cat "$tmp/out")" = "PASS $mshown"$'\n'"PASS $xshown"$'\n'"PASS $x" ]; echo $?)"
 data "a${t}size${t}huge"
 cmd "$x"
 check "a value that is not 1 of the values of its key fails" "$(fails "FAIL $x:2: the value of size is not 1 of its values (small, big): huge"; echo $?)"
@@ -198,6 +216,16 @@ sed -i "/^-${t}list${t}items\$/d; /^-${t}name${t}id\$/d" "$fx"
 printf '%s\n' "# format: x.v0.01" "# columns: at, result" "1.5${t}ok" "x${t}no" >"$x"
 cmd "$x"
 check "the columns of a form of rows are judged by their lines" "$(fails "FAIL $x:4: the value of at is not of the type number: x" "FAIL $x:4: the value of result is not 1 of its values (ok): no"; echo $?)"
+
+# The names of the files of base/.
+fresh "${size[@]}"
+printf '%s\n' "# format: x.v0.01" "a${t}size${t}small" >"${table%/*}/y.tsv"
+cp "${table%/*}/y.tsv" "$tmp/y.tsv"
+printf '%s\n' "w.v0.01${t}${tx%/*}/v.form.tsv" >>"$table"
+printf '%s\n' "# format: $fm" "-${t}list${t}items" "-${t}name${t}id" "${size[@]}" >"${fx%/*}/v.form.tsv"
+cmd "${table%/*}/y.tsv" "${fx%/*}/v.form.tsv" "$tmp/y.tsv"
+check "a file of base/ that is not named by its format, and a form that is not named by the format whose form it is, fail" "$(fails "FAIL ${table%/*}/y.tsv: the name of the file is not x.tsv, by its format x.v0.01" "FAIL ${fx%/*}/v.form.tsv: the name of the file is not w.form.tsv, by the format whose form it is in $tshown"; echo $?)"
+check "a file outside base/ is not judged by its name" "$(out "PASS $tmp/y.tsv"; echo $?)"
 
 # The places and the usage.
 fresh "${size[@]}"
