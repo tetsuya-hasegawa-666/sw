@@ -6,10 +6,7 @@
 # line before the block gives with complete -I, such as that of another block, is kept: the block calls it for each
 # other line, with the options that it had. A new bash, or ". ~/.bashrc", reads the block. On another PC, run this
 # command in the sw of that PC: the block gives the places of that PC.
-# Outside sw: bash 5.0 or later, which has complete -I, the Tab of the first word of the line; ~/.bashrc, the file that
-# bash reads at the start of each interactive shell (it is given by bash, so it is no place of the table of the
-# places). Without bash 5.0, the block does nothing. The block is not needed when the commands are run by their places.
-# A word comes before the block of another command that sets complete -I after it: run this command after that one.
+# Outside sw: the entries bash-complete-initial and bashrc of the list of the things outside sw, var/env.tsv.
 # Usage: words.sh            writes the block
 #        words.sh --remove   takes the block out
 # Output: "PASS ~/.bashrc: WORD becomes COMMAND" for each word, "PASS ~/.bashrc: the block is taken out", or "PASS

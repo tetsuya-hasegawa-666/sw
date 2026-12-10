@@ -15,7 +15,7 @@ copy=$tmp/b/$(realpath -ms --relative-to="$base" "$(place lib)")/place.sh
 table=$tmp/b/$(realpath -ms --relative-to="$base" "$PLACES")
 mkdir -p "${copy%/*}" "${table%/*}"
 cp "$(place lib)/place.sh" "$copy"
-printf '%s\n' "$(head -1 "$PLACES")" "# columns: name, place" "a${t}x.tsv" "up${t}../" "d${t}sub/d/" >"$table"
+printf '%s\n' "$(head -n 1 "$PLACES")" "# columns: name, place" "a${t}x.tsv" "up${t}../" "d${t}sub/d/" >"$table"
 run() { (. "$copy" && place "$1") >"$tmp/out" 2>"$tmp/err"; echo $? >"$tmp/exit"; }
 check() {
     n=$((n + 1))

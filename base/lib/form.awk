@@ -1,6 +1,7 @@
 # form.awk -- the reader of a flat text file by the form of its format: the reader of the forms, and the reader of a
 # file into the values of tree.awk. It holds functions only: read it with -f after tree.awk and before the program
-# that uses it. Run with LC_ALL=C and, on Windows, BINMODE=3, so that a CR at a line end is seen.
+# that uses it. Run with LC_ALL=C and, on Windows, BINMODE=3, so that a CR at a line end is seen (the entry gawk of
+# var/env.tsv).
 # A flat text file is printable ASCII text and tabs, with LF line ends; form.awk does not judge its characters (the
 # library ascii.awk does). Its first line is "# format: NAME", the name of its format, and its comment lines, which
 # start with #, stand after it, before the other lines; no line is empty.

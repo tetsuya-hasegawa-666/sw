@@ -45,7 +45,7 @@ check "the row of the text is changed where it is, and the other rows stay" "$([
 fresh "A${t}(U+3042)"
 cmd "Ok: a (U+ sign)" "$(u '(U+8A18)(U+53F7) (U+0028)U+ (U+3068) a: b)')"
 check "ASCII stays, and ( before U+ is written so that it comes back" "$([ "$(rows "A${t}(U+3042)" "Ok: a (U+ sign)${t}(U+8A18)(U+53F7) (U+0028)U+ (U+3068) a: b)")" = 0 ]; echo $?)"
-back=$(cut -f2 "$file" | tail -1 | LC_ALL=C awk -v BINMODE=3 -f "$lib/uplus-decode.awk" --source '{ print uplus_decode($0) }')
+back=$(cut -f2 "$file" | tail -n 1 | LC_ALL=C awk -v BINMODE=3 -f "$lib/uplus-decode.awk" --source '{ print uplus_decode($0) }')
 check "the Japanese comes back by uplus-decode.awk" "$([ "$back" = "$(u '(U+8A18)(U+53F7) (U+0028)U+ (U+3068) a: b)')" ]; echo $?)"
 
 fresh "A${t}(U+3042)" "B${t}(U+3044)" "C${t}(U+3046)"

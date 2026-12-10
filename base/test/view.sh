@@ -32,7 +32,7 @@ library=(
     "adopted${t}(U+63A1)(U+7528)"
 )
 # The first line of the definition of base/, which gives its format.
-first=$(head -1 "$(place definition)")
+first=$(head -n 1 "$(place definition)")
 format=${first#"# format: "}
 # A box with the forms, the sample, and the library of base/ without its rows of the texts of the rows given as
 # arguments, and with those rows at its end.
@@ -81,16 +81,16 @@ cmd
 (cd "$BOX" && find . -type f -name '*.tsv' -printf '%P\n') | LC_ALL=C sort |
     while IFS= read -r f; do f=${f##*/}; echo "PASS ${folder##*/}/${f%.tsv}.yaml: written"; done >"$tmp/expect"
 check "without FILE, the view of each *.tsv of base/ is written, in the folder view of the places, which is made" "$(code 0 && cmp -s "$tmp/expect" "$tmp/out" && [ "$(ls "$folder" | wc -l)" = "$(wc -l <"$tmp/expect")" ] && [ -f "$view" ]; echo $?)"
-check "the comment line and the values of the keys of view japanese are in Japanese between single quotes; the keys stay" "$([ "$(head -1 "$view")" = "# $(u '(U+6CE8)(U+8A18)')" ] && grep -qx "  name: '$(u '(U+30A2)')'" "$view" && grep -qx "  meaning: '$(u '(U+6700)(U+521D)(U+306E)(U+9805)(U+76EE)(U+FF1A)(U+8A66)(U+3057)')'" "$view" && grep -qx "  state: '$(u '(U+63A1)(U+7528)')'" "$view"; echo $?)"
+check "the comment line and the values of the keys of view japanese are in Japanese between single quotes; the keys stay" "$([ "$(head -n 1 "$view")" = "# $(u '(U+6CE8)(U+8A18)')" ] && grep -qx "  name: '$(u '(U+30A2)')'" "$view" && grep -qx "  meaning: '$(u '(U+6700)(U+521D)(U+306E)(U+9805)(U+76EE)(U+FF1A)(U+8A66)(U+3057)')'" "$view" && grep -qx "  state: '$(u '(U+63A1)(U+7528)')'" "$view"; echo $?)"
 check "a value of a key without view stays as it is: the format, an id, a factor" "$(grep -qx "format: $format" "$view" && grep -qx -e '- id: def.v0.01' "$view" && grep -qx -e '  - def.v0.02' "$view"; echo $?)"
 check "a single quote of the Japanese is doubled" "$(grep -qx "  why: 'x''y'" "$view"; echo $?)"
-check "a value of a key of view characters is shown as its characters: the Japanese of the library" "$([ "$(grep -A1 -xF -e '- english: alpha' "$folder/japanese.yaml" | tail -1)" = "  japanese: '$(u '(U+30A2)')'" ]; echo $?)"
-check "the comment lines of a file of rows, but # columns:, are 1 comment line" "$([ "$(grep -c '^#' "$folder/japanese.yaml")" = 1 ] && head -1 "$folder/japanese.yaml" | grep -q '^# ' && ! head -1 "$folder/japanese.yaml" | grep -q 'columns:'; echo $?)"
+check "a value of a key of view characters is shown as its characters: the Japanese of the library" "$([ "$(grep -A1 -xF -e '- english: alpha' "$folder/japanese.yaml" | tail -n 1)" = "  japanese: '$(u '(U+30A2)')'" ]; echo $?)"
+check "the comment lines of a file of rows, but # columns:, are 1 comment line" "$([ "$(grep -c '^#' "$folder/japanese.yaml")" = 1 ] && head -n 1 "$folder/japanese.yaml" | grep -q '^# ' && ! head -n 1 "$folder/japanese.yaml" | grep -q 'columns:'; echo $?)"
 
 fresh "${library[@]}"
 old
 cmd
-check "an old view is written over, each other *.yaml of the folder is taken out, and a file of another name stays" "$(code 0 && [ "$(head -1 "$view")" = "# $(u '(U+6CE8)(U+8A18)')" ] && [ ! -e "$folder/old.yaml" ] && [ "$(tail -1 "$tmp/out")" = "PASS ${folder##*/}/old.yaml: taken out" ] && [ "$(cat "$folder/note.txt")" = old ]; echo $?)"
+check "an old view is written over, each other *.yaml of the folder is taken out, and a file of another name stays" "$(code 0 && [ "$(head -n 1 "$view")" = "# $(u '(U+6CE8)(U+8A18)')" ] && [ ! -e "$folder/old.yaml" ] && [ "$(tail -n 1 "$tmp/out")" = "PASS ${folder##*/}/old.yaml: taken out" ] && [ "$(cat "$folder/note.txt")" = old ]; echo $?)"
 
 fresh "${library[@]}"
 old
@@ -126,7 +126,7 @@ cmd "${file%.tsv}.txt"
 check "a FILE whose name does not end with .tsv is named" "$(code 1 && grep -qxF "FAIL ${file%.tsv}.txt: the name of the file does not end with .tsv" "$tmp/err"; echo $?)"
 
 cmd --english
-check "--english without FILE is wrong usage" "$(code 2 && [ "$(head -1 "$tmp/err")" = "Usage: view.sh [FILE...]" ]; echo $?)"
+check "--english without FILE is wrong usage" "$(code 2 && [ "$(head -n 1 "$tmp/err")" = "Usage: view.sh [FILE...]" ]; echo $?)"
 cmd --english --missing
 check "2 options are wrong usage" "$(code 2; echo $?)"
 cmd --missing "$file"

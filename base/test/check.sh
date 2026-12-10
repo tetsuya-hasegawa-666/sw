@@ -56,7 +56,7 @@ fresh() {
 # The file x.tsv of the format x.v0.01 with the lines given as arguments.
 data() { printf '%s\n' "# format: x.v0.01" "$@" >"$x"; }
 # The number of the line LINE of the file FILE.
-at() { grep -nxF -e "$2" "$1" | head -1 | cut -d: -f1; }
+at() { grep -nxF -e "$2" "$1" | head -n 1 | cut -d: -f1; }
 cmd() { "$command" "$@" >"$tmp/out" 2>"$tmp/err"; echo $? >"$tmp/exit"; }
 check() {
     n=$((n + 1))
@@ -114,7 +114,7 @@ check "a line min of a form that is not a number fails" "$(code 1 && err "FAIL $
 
 fresh "${size[@]}" "size${t}values${t}small"
 cmd
-check "a value given twice in the lines values of a key fails" "$(code 1 && err "FAIL $xshown:$(grep -nxF "size${t}values${t}small" "$fx" | tail -1 | cut -d: -f1): the value of values is in the line $(at "$fx" "size${t}values${t}small") too, and it is unique in the entry: small"; echo $?)"
+check "a value given twice in the lines values of a key fails" "$(code 1 && err "FAIL $xshown:$(grep -nxF "size${t}values${t}small" "$fx" | tail -n 1 | cut -d: -f1): the value of values is in the line $(at "$fx" "size${t}values${t}small") too, and it is unique in the entry: small"; echo $?)"
 
 fresh "-${t}form${t}row" "${size[@]}"
 cmd

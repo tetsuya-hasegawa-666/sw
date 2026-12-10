@@ -63,7 +63,7 @@ run "$tmp/library" "$tmp/b.yaml" >"$tmp/out"
 check "a comment line that holds a letter and has no row needs Japanese, and stays" "$(is "$tmp/out" "# A comment line without a row." "  name: '$(u '(U+6700)(U+521D)')'" && is "$tmp/need" "1: A comment line without a row."; echo $?)"
 
 run "$tmp/no-library" >"$tmp/out"
-check "japanese_read gives 0 when the library cannot be read, and no text is given in Japanese" "$([ "$(head -1 "$tmp/out")" = "the library is not read" ] && [ "$(sed -n 6p "$tmp/out")" = "  name: alpha" ]; echo $?)"
+check "japanese_read gives 0 when the library cannot be read, and no text is given in Japanese" "$([ "$(head -n 1 "$tmp/out")" = "the library is not read" ] && [ "$(sed -n 6p "$tmp/out")" = "  name: alpha" ]; echo $?)"
 
 echo "# japanese.sh, not ok: ${bad/#0/none}"
 [ "$bad" = 0 ]

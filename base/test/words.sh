@@ -45,7 +45,7 @@ rows=("swa${t}../bin/view.sh" "swb${t}../bin/check.sh")
 printf '%s\n' "# a line before" "x=1" >"$tmp/before"
 fresh "${rows[@]}"
 cmd
-check "the block is written at the end of ~/.bashrc, and the lines before stay" "$(code 0 && [ "$(head -2 "$rc")" = "$(cat "$tmp/before")" ] && [ "$(sed -n 3p "$rc")" = "$begin" ] && [ "$(tail -n 1 "$rc")" = "$end" ]; echo $?)"
+check "the block is written at the end of ~/.bashrc, and the lines before stay" "$(code 0 && [ "$(head -n 2 "$rc")" = "$(cat "$tmp/before")" ] && [ "$(sed -n 3p "$rc")" = "$begin" ] && [ "$(tail -n 1 "$rc")" = "$end" ]; echo $?)"
 check "each word is named with the full path of its command" "$([ "$(cat "$tmp/out")" = "$(printf '%s\n' "PASS ~/.bashrc: swa becomes $BOX/bin/view.sh" "PASS ~/.bashrc: swb becomes $BOX/bin/check.sh")" ]; echo $?)"
 cp "$rc" "$tmp/first"
 cmd
@@ -70,13 +70,13 @@ fresh "swc${t}../bin/a b.sh"
 printf '#!/bin/sh\n' >"$BOX/bin/a b.sh"
 chmod +x "$BOX/bin/a b.sh"
 cmd
-check "without ~/.bashrc, it is made with the block only" "$(code 0 && [ "$(head -1 "$rc")" = "$begin" ]; echo $?)"
+check "without ~/.bashrc, it is made with the block only" "$(code 0 && [ "$(head -n 1 "$rc")" = "$begin" ]; echo $?)"
 check "a place with a space is given quoted, as a word of bash" "$([ "$(tab swc 0)" = "$(printf %q "$BOX/bin/a b.sh")" ]; echo $?)"
 
 printf 'x=1' >"$tmp/before"
 fresh "${rows[@]}"
 cmd
-check "a last line without a line end gets one, before the block" "$(code 0 && [ "$(head -1 "$rc")" = "x=1" ] && [ "$(sed -n 2p "$rc")" = "$begin" ]; echo $?)"
+check "a last line without a line end gets one, before the block" "$(code 0 && [ "$(head -n 1 "$rc")" = "x=1" ] && [ "$(sed -n 2p "$rc")" = "$begin" ]; echo $?)"
 
 for e in "$begin" "$end"; do
     printf '%s\n' "x=1" "$e" >"$tmp/before"

@@ -13,3 +13,5 @@ forms:
   form: form/places.form.tsv
 - format: words.v0.01
   form: form/words.form.tsv
+- format: env.v0.01
+  form: form/env.form.tsv
