@@ -3,8 +3,6 @@ format: japanese.v0.02
 texts:
 - english: definition
   japanese: '定義'
-- english: 'An item is defined when its rules are kept standalone: it is read, checked and changed by this system alone, with nothing outside it.'
-  japanese: '項目は、その規則が standalone に保たれている時に定義されている。つまり、この体系だけで読み、確かめ、変えられ、外の物を何も要しない。'
 - english: A rule that needs a thing outside the system breaks when that thing changes or is missing, as on another PC.
   japanese: '体系の外の物を要する規則は、別の PC の時のように、その物が変わったり無かったりすると壊れる。'
 - english: A copy of this system, alone, tells on any PC what each item is and whether it keeps its rules.
@@ -301,8 +299,6 @@ texts:
   japanese: '語がなる command の場所。表の folder から見る。'
 - english: 'The table of the words of base/: each word, typed first on the line of an interactive bash and then Tab, becomes the full path of its command, which Enter runs; bin/words.sh writes them to the settings of bash.'
   japanese: 'base/ の語の表。各語は、対話の bash の行の始めに打って Tab を押すと、その command の full path になり、Enter で動く。bin/words.sh がこれらを bash の設定に書く。'
-- english: 'The form of the list of the things outside sw that base/ needs (var/env.tsv): 1 entry for each thing, named by its name and not by a place on a PC, with what it is, what of sw needs it, what sw takes from it, when sw no longer needs it, and the steps on a PC, so that the needs of sw are told inside sw, the same on any PC.'
-  japanese: 'sw の外の物のうち base/ が要る物の一覧（var/env.tsv）の form。外の物ごとに 1 つの entry で、PC の場所ではなく名で呼び、それが何か、sw の何がそれを要るか、sw がそれから何を取るか、いつ sw がそれを要らなくなるか、PC での手順を持つ。sw の要る物が、どの PC でも同じに、sw の中で分かるようにする。'
 - english: The name of the thing outside sw, not a place on a PC.
   japanese: 'sw の外の物の名。PC の場所ではない。'
 - english: What the thing is, told by its name and its contents, in 1 line.
@@ -463,3 +459,49 @@ texts:
   japanese: 'yes は、form の中のその key の行が、その形式の file の判定に加わる時。その行を変えると、形式に新しい名を付ける（definition の def.v0.25）。no は、行が説明するだけか、表示するだけの時。master form の中で、form の各 key に置く。これが無い key は yes として扱う。'
 - english: required
   japanese: '必要'
+- english: 'An item is defined when its rules are kept standalone: it is read, checked and changed by this system alone, with no external introduction.'
+  japanese: '項目は、その規則が standalone に保たれている時に定義されている。つまり、この体系だけで読み、確かめ、変えられ、外部導入が無い。'
+- english: external-introduction
+  japanese: '外部導入'
+- english: 'A thing whose source is not defined in this system is an external introduction, unless both hold: this system uses it only within the freedom of change that its source gives, and the environment in which this system alone uses it offline is at hand. A thing that is not an external introduction is an entry of the file of the things outside sw, with its source, how sw stays within that freedom, and the probes that tell that it is at hand.'
+  japanese: 'source がこの体系で定義されない物は、外部導入である。ただし、次の 2 つが共に成り立つ物は、外部導入ではない。この体系が、その source が指定する変更の自由度の範囲の内だけでそれを使う事。この体系が単独で、オフラインでそれを使える環境が備わっている事。外部導入でない物は、sw の外の物の file の entry として、その source、sw がその自由度の内に留まる方法、それが備わっている事を示す probe を持つ。'
+- english: Without the rule, each use of a shell or of awk counts as a thing outside, and no system is standalone; with it, what breaks standalone is told from what does not.
+  japanese: 'この規則が無いと、shell や awk を使う事が全て外の物を使う事になり、standalone な体系は 1 つも無い。この規則で、standalone を壊す物と壊さない物が分かれる。'
+- english: 'Each thing that this system uses and does not define is judged: an external introduction, which breaks standalone, or not.'
+  japanese: 'この体系が使い、定義しない物ごとに、standalone を壊す外部導入か、そうでないかを判定できる。'
+- english: 'The form of the list of the things outside sw that base/ needs (var/env.tsv): 1 entry for each thing, named by its name and not by a place on a PC, with what it is, what of sw needs it, what sw takes from it, when sw no longer needs it, and the steps on a PC, so that the needs of sw are told inside sw, the same on any PC; and with its source, how sw stays within the freedom that the source gives, and the probes that tell that it is at hand on the PC, so that it is judged not to be an external introduction (def.v0.27 of the definition).'
+  japanese: 'sw の外の物のうち base/ が要る物の一覧（var/env.tsv）の form。外の物ごとに 1 つの entry で、PC の場所ではなく名で呼び、それが何か、sw の何がそれを要るか、sw がそれから何を取るか、いつ sw がそれを要らなくなるか、PC での手順を持つ。sw の要る物が、どの PC でも同じに、sw の中で分かるようにする。さらに、その source、sw が source の指定する自由度の内に留まる方法、それが PC に備わっている事を示す probe を持ち、外部導入でないと判定できるようにする（definition の def.v0.27）。'
+- english: 'The source of the thing, which this system does not define: who gives it, and the text of the source that tells how it is used.'
+  japanese: 'その物の source。この体系は定義しない。誰がそれを出すかと、使い方を示す source の文書。'
+- english: How sw uses the thing only within the freedom of change that its source gives, in 1 line.
+  japanese: 'sw が、source が指定する変更の自由度の範囲の内だけでその物を使う方法を、1 行で言う。'
+- english: 'A line of bash that ends with the exit status 0 when the thing is at hand on the PC, and that uses no network: bin/env.sh runs it with bash -c.'
+  japanese: 'その物が PC に備わっている時に exit status 0 で終わる bash の 1 行。network を使わない。bin/env.sh が bash -c で動かす。'
+- english: The GNU project gives GNU bash; its manual, the Bash Reference Manual, tells how it is used.
+  japanese: 'GNU project が GNU bash を出す。使い方は、その manual（Bash Reference Manual）が示す。'
+- english: sw runs bash as it is, with the parts that its manual gives for scripts, and changes no file of bash.
+  japanese: 'sw は bash をそのまま動かし、manual が script のために示す機能を使う。bash の file は変えない。'
+- english: The GNU project gives GNU bash; its manual and help complete tell the builtin complete and its option -I.
+  japanese: 'GNU project が GNU bash を出す。builtin の complete とその option -I は、manual と help complete が示す。'
+- english: sw sets the 1 setting of complete -I, which the manual gives to the user of an interactive bash, and changes no file of bash.
+  japanese: 'sw は、manual が対話の bash の利用者に与える complete -I の設定を 1 つ置く。bash の file は変えない。'
+- english: The GNU project gives GNU bash; its manual tells that ~/.bashrc is the file of the user for the settings of an interactive bash.
+  japanese: 'GNU project が GNU bash を出す。manual は、~/.bashrc が対話の bash の設定のための利用者の file であると示す。'
+- english: sw writes 1 block of its own in the file, between its 2 lines, and changes no other line of it.
+  japanese: 'sw は、その file の中に、2 つの行で挟んだ自身の block を 1 つ書く。ほかの行は変えない。'
+- english: 'The GNU project gives GNU awk; its manual, GAWK: Effective AWK Programming, tells how it is used.'
+  japanese: 'GNU project が GNU awk を出す。使い方は、その manual（GAWK: Effective AWK Programming）が示す。'
+- english: sw runs gawk as it is, with the options and the language of its manual, and changes no file of gawk.
+  japanese: 'sw は gawk をそのまま動かし、manual の option と言語を使う。gawk の file は変えない。'
+- english: GNU coreutils or uutils coreutils gives the command realpath; its manual tells its options.
+  japanese: 'GNU coreutils か uutils coreutils が command の realpath を出す。option は、その manual が示す。'
+- english: sw runs realpath as it is, with the options -m, -s and --relative-to of its manual, and changes no file of it.
+  japanese: 'sw は realpath をそのまま動かし、manual の option の -m、-s、--relative-to を使う。その file は変えない。'
+- english: GNU findutils or bfs gives the command find; its manual tells its tests and actions.
+  japanese: 'GNU findutils か bfs が command の find を出す。test と action は、その manual が示す。'
+- english: sw runs find as it is, with -type, -name and -printf of its manual, and changes no file of it.
+  japanese: 'sw は find をそのまま動かし、manual の -type、-name、-printf を使う。その file は変えない。'
+- english: POSIX.1 (IEEE Std 1003.1), Shell and Utilities, tells the commands; GNU coreutils or uutils coreutils gives mktemp, and its manual tells it.
+  japanese: 'POSIX.1（IEEE Std 1003.1）の Shell and Utilities が各 command を示す。mktemp は GNU coreutils か uutils coreutils が出し、その manual が示す。'
+- english: sw runs each command as it is, by its manual, and changes no file of it.
+  japanese: 'sw は各 command を、manual の通りに、そのまま動かす。その file は変えない。'

@@ -1,12 +1,13 @@
 # format: definition.v0.02
 def.v0.01	name	definition
-def.v0.01	meaning	An item is defined when its rules are kept standalone: it is read, checked and changed by this system alone, with nothing outside it.
+def.v0.01	meaning	An item is defined when its rules are kept standalone: it is read, checked and changed by this system alone, with no external introduction.
 def.v0.01	why	A rule that needs a thing outside the system breaks when that thing changes or is missing, as on another PC.
 def.v0.01	capability	A copy of this system, alone, tells on any PC what each item is and whether it keeps its rules.
 def.v0.01	factor	def.v0.02
 def.v0.01	factor	def.v0.03
 def.v0.01	factor	def.v0.04
 def.v0.01	factor	def.v0.05
+def.v0.01	factor	def.v0.27
 def.v0.01	state	proposed
 def.v0.02	name	closed
 def.v0.02	meaning	The references of an item, its factor and its replaced-by, name only items of this system; what an item needs from outside is written in it as its content, not pointed at.
@@ -160,3 +161,8 @@ def.v0.26	meaning	The name of a file tells its format and its form: a file of th
 def.v0.26	why	A person knows by the name of a file the form that it keeps, and by the name of a form the files that it is for, without opening them; a vN.MM in the name would tell again what the first line tells.
 def.v0.26	capability	The form of each file of base/, and the files of each form, are found by their names alone, and the program of this system checks the names.
 def.v0.26	state	proposed
+def.v0.27	name	external-introduction
+def.v0.27	meaning	A thing whose source is not defined in this system is an external introduction, unless both hold: this system uses it only within the freedom of change that its source gives, and the environment in which this system alone uses it offline is at hand. A thing that is not an external introduction is an entry of the file of the things outside sw, with its source, how sw stays within that freedom, and the probes that tell that it is at hand.
+def.v0.27	why	Without the rule, each use of a shell or of awk counts as a thing outside, and no system is standalone; with it, what breaks standalone is told from what does not.
+def.v0.27	capability	Each thing that this system uses and does not define is judged: an external introduction, which breaks standalone, or not.
+def.v0.27	state	proposed

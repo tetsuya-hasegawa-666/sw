@@ -13,6 +13,8 @@ places:
   place: definition.tsv
 - name: japanese
   place: ../var/japanese.tsv
+- name: env
+  place: ../var/env.tsv
 - name: view
   place: ../../view/
 - name: words

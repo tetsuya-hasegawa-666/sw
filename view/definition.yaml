@@ -2,7 +2,7 @@ format: definition.v0.02
 items:
 - id: def.v0.01
   name: '定義'
-  meaning: '項目は、その規則が standalone に保たれている時に定義されている。つまり、この体系だけで読み、確かめ、変えられ、外の物を何も要しない。'
+  meaning: '項目は、その規則が standalone に保たれている時に定義されている。つまり、この体系だけで読み、確かめ、変えられ、外部導入が無い。'
   why: '体系の外の物を要する規則は、別の PC の時のように、その物が変わったり無かったりすると壊れる。'
   capability: 'この体系の写しだけで、どの PC でも、各項目が何で、その規則を守っているかが分かる。'
   factor:
@@ -10,6 +10,7 @@ items:
   - def.v0.03
   - def.v0.04
   - def.v0.05
+  - def.v0.27
   state: '提案'
 - id: def.v0.02
   name: '閉じている'
@@ -199,4 +200,10 @@ items:
   meaning: 'file の名は、その形式と form を示す。形式 NAME.vN.MM の file は NAME.tsv、その form は form の表が名指す NAME.form.tsv。form の form である master form は master.form.tsv で、form としてだけ在り、file の master.tsv を持たない。名は vN.MM を持たない。それは file の 1 行目と表が持つ。'
   why: '人は、開かずに、file の名でその file が守る form を、form の名でその form の file を知る。名に vN.MM が在ると、1 行目が示す事をもう一度示す事になる。'
   capability: 'base/ の各 file の form と、各 form の file が名だけで見つかり、この体系の program が名を確かめる。'
+  state: '提案'
+- id: def.v0.27
+  name: '外部導入'
+  meaning: 'source がこの体系で定義されない物は、外部導入である。ただし、次の 2 つが共に成り立つ物は、外部導入ではない。この体系が、その source が指定する変更の自由度の範囲の内だけでそれを使う事。この体系が単独で、オフラインでそれを使える環境が備わっている事。外部導入でない物は、sw の外の物の file の entry として、その source、sw がその自由度の内に留まる方法、それが備わっている事を示す probe を持つ。'
+  why: 'この規則が無いと、shell や awk を使う事が全て外の物を使う事になり、standalone な体系は 1 つも無い。この規則で、standalone を壊す物と壊さない物が分かれる。'
+  capability: 'この体系が使い、定義しない物ごとに、standalone を壊す外部導入か、そうでないかを判定できる。'
   state: '提案'

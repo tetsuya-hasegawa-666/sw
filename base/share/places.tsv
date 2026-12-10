@@ -8,5 +8,6 @@ lib	../lib/
 forms	forms.tsv
 definition	definition.tsv
 japanese	../var/japanese.tsv
+env	../var/env.tsv
 view	../../view/
 words	words.tsv

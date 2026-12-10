@@ -42,7 +42,7 @@ cmd "$old"
 check "forms that are those of before pass, 1 line for each form of the table" "$(code 0 && [ "$(grep -c '^PASS ' "$tmp/out")" = "$(rows)" ] && [ ! -s "$tmp/err" ] && grep -qx "PASS $shown" "$tmp/out"; echo $?)"
 
 fresh
-line=$(grep -m 1 "${t}description${t}" "$form")
+line=$(grep "${t}description${t}" "$form" | head -n 1)
 sed -i "s|^${line%%"$t"*}${t}description${t}.*|${line%%"$t"*}${t}description${t}Another description.|" "$form"
 cmd "$old"
 check "a change of a description, a line that does not judge, leaves the name of the format" "$(code 0 && ! cmp -s "$form" "$old/$shown" && grep -qx "PASS $shown" "$tmp/out"; echo $?)"
