@@ -1,4 +1,4 @@
-# format: master.v0.03
+# format: master.v0.04
 # The form of the table of the places (places.tsv): 1 row for each place that the scripts of base/ use, its name and
 # the place, seen from the folder of the table.
 -	form	rows
@@ -8,11 +8,11 @@
 -	columns	place
 name	of	column
 name	kind	one
-name	meaning	The name by which a script gets the place.
+name	description	The name by which a script gets the place.
 name	pattern	[a-z][a-z0-9]*(-[a-z0-9]+)*
 name	unique	yes
 place	of	column
 place	kind	one
-place	meaning	The place, seen from the folder of the table: a folder when it ends with /, else a file.
+place	description	The place, seen from the folder of the table: a folder when it ends with /, else a file.
 place	type	path
 place	exists	file

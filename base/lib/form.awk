@@ -31,7 +31,7 @@
 #   FORM_NKEYS[F] FORM_KEY[F, I]  the keys of the form, in its order, I from 1
 #   FORM_OF[F, KEY] FORM_MANY[F, KEY] FORM_NEEDED[F, KEY]   where the key stands (file, entry or name); 1 for kind
 #                              list; 1 when it is needed
-#   FORM_PROP[F, NAME, PROP]   the other lines of the key NAME of the form (all but of, kind, needed and meaning),
+#   FORM_PROP[F, NAME, PROP]   the other lines of the key NAME of the form (all but of, kind, needed and description),
 #                              and every line of a column NAME of a form rows: the value of the line NAME PROP VALUE,
 #                              the values of 2 lines or more joined by a line end. A column is not a key: it is not
 #                              in FORM_KEY. form.awk keeps them only; bin/check.sh judges the values by them
@@ -69,7 +69,7 @@ function form_load(table, f,    line, r, v, place, dir, e, k) {
         if (k == "of") FORM_OF[f, e] = v[3]
         else if (k == "kind") FORM_MANY[f, e] = (v[3] == "list")
         else if (k == "needed") FORM_NEEDED[f, e] = (v[3] == "yes")
-        else if (k != "meaning") form_prop(f, e, k, v[3])
+        else if (k != "description") form_prop(f, e, k, v[3])
     }
     close(place)
     if (r < 0) { FORM_ERR = "the form " place " cannot be read"; return 0 }

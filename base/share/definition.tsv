@@ -151,7 +151,7 @@ def.v0.24	why	A file names the form that reads it by its first line; a name with
 def.v0.24	capability	The first line of a file tells the form, and the change of the form, that the file keeps.
 def.v0.24	state	proposed
 def.v0.25	name	format-version
-def.v0.25	meaning	A change of the rules of a form, the lines after its comments, gives the format a new name: in the series 0, the series of proposals, the next revision; from the series 1, a new series with the revision 01 when a file that keeps the form before may break the form after, else the next revision.
+def.v0.25	meaning	A change of a rule of a form, a line whose key the master form marks with judges yes, gives the format a new name, and a change of another line, such as a description, does not: in the series 0, the series of proposals, the next revision; from the series 1, a new series with the revision 01 when a file that keeps the form before may break the form after, else the next revision.
 def.v0.25	why	When a form changes without a new name, a file is judged by rules that it was not written by, and its break is not told from a change of the rules.
 def.v0.25	capability	A change of a form is told by the name of its format, and a file keeps the form that its first line names.
 def.v0.25	state	proposed

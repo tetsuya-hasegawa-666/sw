@@ -1,5 +1,5 @@
 # 語の表（words.tsv）の form。対話の bash の行の始めに打って Tab を押すと base/ の command の full path になる語ごとに 1 行で、その語と、表の folder から見た command の場所を持つ。
-format: master.v0.03
+format: master.v0.04
 form: rows
 list: words
 format-key: format
@@ -10,12 +10,12 @@ keys:
 - key: word
   of: column
   kind: one
-  meaning: '行の始めに、Tab の前に打つ語。'
+  description: '行の始めに、Tab の前に打つ語。'
   pattern: '[a-z][a-z0-9]*(-[a-z0-9]+)*'
   unique: 'yes'
 - key: command
   of: column
   kind: one
-  meaning: '語がなる command の場所。表の folder から見る。'
+  description: '語がなる command の場所。表の folder から見る。'
   type: path
   exists: file

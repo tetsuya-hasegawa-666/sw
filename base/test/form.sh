@@ -3,10 +3,10 @@
 # folder that holds a table of sample forms, t.tsv: x.v0.01 of entries, with list files, name name and format-key
 # format, the keys kind (of file, needed, values sample and other, pattern ^[a-z]+$), note (of file, list),
 # capability (of entry, needed) and reads (of entry, list); r.v0.01 of rows, with list rows, the columns at and
-# result, and the lines result values ok, result values no and result meaning The result.; and t.v0.01, the format of
+# result, and the lines result values ok, result values no and result description The result.; and t.v0.01, the format of
 # the table itself, of rows, with list forms and the columns format and form. The program runs 1 function for each
 # of its arguments: "load FORMAT" prints the form (the other lines of a key or a column in the order type, pattern,
-# values, min, max, unique, refers, exists, meaning, with | between the values), "read FILE" the places and the
+# values, min, max, unique, refers, exists, description, with | between the values), "read FILE" the places and the
 # values of the value, "PLACE<TAB>VALUE" ("PLACE/<TAB>" for an empty list), and then the comment lines; a function
 # that fails prints "error FORM_ERR".
 # Output: "ok N - CASE" or "not ok N - CASE" for each case, then "# form.sh, not ok: none" or the number.
@@ -30,7 +30,7 @@ function show(id, path,    i) {
     print path "\t" TREE_V[id]
 }
 function props(f, k,    i, p, n, v) {
-    n = split("type pattern values min max unique refers exists meaning", p, " ")
+    n = split("type pattern values min max unique refers exists description", p, " ")
     for (i = 1; i <= n; i++) if ((f, k, p[i]) in FORM_PROP) { v = FORM_PROP[f, k, p[i]]; gsub(/\n/, "|", v); print "prop=" k "/" p[i] "=" v }
 }
 BEGIN {
@@ -61,13 +61,13 @@ BEGIN {
 file() { local name=$1; shift; printf '%s\n' "$@" >"$tmp/$name"; }
 file t.tsv "# format: t.v0.01" "# columns: format, form" "x.v0.01${t}x.form.tsv" "r.v0.01${t}r.form.tsv" "t.v0.01${t}t.form.tsv"
 file x.form.tsv "-${t}list${t}files" "-${t}name${t}name" "-${t}format-key${t}format" \
-    "kind${t}of${t}file" "kind${t}kind${t}one" "kind${t}needed${t}yes" "kind${t}meaning${t}The kind." \
+    "kind${t}of${t}file" "kind${t}kind${t}one" "kind${t}needed${t}yes" "kind${t}description${t}The kind." \
     "kind${t}values${t}sample" "kind${t}values${t}other" "kind${t}pattern${t}^[a-z]+\$" \
-    "note${t}of${t}file" "note${t}kind${t}list" "note${t}meaning${t}A note." \
-    "capability${t}of${t}entry" "capability${t}kind${t}one" "capability${t}needed${t}yes" "capability${t}meaning${t}What it does." \
-    "reads${t}of${t}entry" "reads${t}kind${t}list" "reads${t}meaning${t}What it reads."
+    "note${t}of${t}file" "note${t}kind${t}list" "note${t}description${t}A note." \
+    "capability${t}of${t}entry" "capability${t}kind${t}one" "capability${t}needed${t}yes" "capability${t}description${t}What it does." \
+    "reads${t}of${t}entry" "reads${t}kind${t}list" "reads${t}description${t}What it reads."
 file r.form.tsv "-${t}form${t}rows" "-${t}list${t}rows" "-${t}columns${t}at" "-${t}columns${t}result" \
-    "result${t}values${t}ok" "result${t}values${t}no" "result${t}meaning${t}The result."
+    "result${t}values${t}ok" "result${t}values${t}no" "result${t}description${t}The result."
 file t.form.tsv "-${t}form${t}rows" "-${t}list${t}forms" "-${t}columns${t}format" "-${t}columns${t}form"
 # The output of the program for the arguments given, standard input from the file stdin.
 : >"$tmp/stdin"
@@ -80,7 +80,7 @@ check() {
 is() { [ "$out" = "$(printf '%s\n' "$@")" ]; }
 
 out=$(run "load x.v0.01" "load r.v0.01" "load none.v0.01")
-check "the form of a format is read from the table of the forms, with the other lines of its keys and columns" "$(is "kind=entries list=files name=name format-key=format columns=" "key=kind of=file many=0 needed=1" "prop=kind/pattern=^[a-z]+\$" "prop=kind/values=sample|other" "key=note of=file many=1 needed=0" "key=capability of=entry many=0 needed=1" "key=reads of=entry many=1 needed=0" "kind=rows list=rows name= format-key= columns=at,result" "prop=result/values=ok|no" "prop=result/meaning=The result." "error the format none.v0.01 has no form in the table of the forms"; echo $?)"
+check "the form of a format is read from the table of the forms, with the other lines of its keys and columns" "$(is "kind=entries list=files name=name format-key=format columns=" "key=kind of=file many=0 needed=1" "prop=kind/pattern=^[a-z]+\$" "prop=kind/values=sample|other" "key=note of=file many=1 needed=0" "key=capability of=entry many=0 needed=1" "key=reads of=entry many=1 needed=0" "kind=rows list=rows name= format-key= columns=at,result" "prop=result/values=ok|no" "prop=result/description=The result." "error the format none.v0.01 has no form in the table of the forms"; echo $?)"
 
 file a.tsv "# format: x.v0.01" "# A note." "-${t}kind${t}sample" "-${t}note${t}" "b.sh${t}capability${t}Does b." "b.sh${t}reads${t}c.awk" "b.sh${t}reads${t}d.awk" "c.awk${t}capability${t}Does c." "c.awk${t}reads${t}"
 out=$(run "read a.tsv")

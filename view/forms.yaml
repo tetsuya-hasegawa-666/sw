@@ -1,7 +1,7 @@
 # base/ の form の表。各形式の form の場所を、この folder から見て持つ。
 format: forms.v0.01
 forms:
-- format: master.v0.03
+- format: master.v0.04
   form: form/master.form.tsv
 - format: forms.v0.01
   form: form/forms.form.tsv
@@ -13,5 +13,5 @@ forms:
   form: form/places.form.tsv
 - format: words.v0.01
   form: form/words.form.tsv
-- format: env.v0.01
+- format: env.v0.02
   form: form/env.form.tsv

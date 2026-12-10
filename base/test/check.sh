@@ -30,7 +30,7 @@ form=()
 K() {
     local k=$1 kind=$2
     shift 2
-    form+=("$k${t}of${t}entry" "$k${t}kind${t}$kind" "$k${t}meaning${t}A key.")
+    form+=("$k${t}of${t}entry" "$k${t}kind${t}$kind" "$k${t}description${t}A key.")
     while [ $# -ge 2 ]; do form+=("$k${t}$1${t}$2"); shift 2; done
 }
 # A box with the places that the command uses (base, bin, lib and forms), the master form, the forms of the 2 tables,
@@ -67,7 +67,7 @@ err() { grep -qxF -e "$1" "$tmp/err"; }
 out() { grep -qxF -e "$1" "$tmp/out"; }
 # x.tsv fails with exactly the lines given.
 fails() { code 1 && [ "$(cat "$tmp/err")" = "$(printf '%s\n' "$@")" ]; }
-size=("size${t}of${t}entry" "size${t}kind${t}one" "size${t}needed${t}yes" "size${t}meaning${t}A size."
+size=("size${t}of${t}entry" "size${t}kind${t}one" "size${t}needed${t}yes" "size${t}description${t}A size."
     "size${t}values${t}small" "size${t}values${t}big")
 
 # The forms.
@@ -97,7 +97,7 @@ check "a file that fails does not stop the others" "$(out "PASS $mshown"; echo $
 
 fresh "${size[@]:0:3}"
 cmd
-check "a key of a form without the needed key meaning fails" "$(code 1 && err "FAIL $xshown:4: size has no key meaning"; echo $?)"
+check "a key of a form without the needed key description fails" "$(code 1 && err "FAIL $xshown:4: size has no key description"; echo $?)"
 
 fresh "${size[@]:0:2}" "size${t}kind${t}list" "${size[@]:3}"
 cmd
@@ -193,7 +193,7 @@ data "a${t}next${t}b" "b${t}next${t}c" "c${t}next${t}a" "d${t}next${t}d"
 cmd "$x"
 check "a loop of loop no fails with its way, and a value that names its own entry too" "$(fails "FAIL $x:4: following next comes back to a: a -> b -> c -> a" "FAIL $x:5: following next comes back to d: d -> d"; echo $?)"
 
-form=("id${t}of${t}name" "id${t}kind${t}one" "id${t}meaning${t}The name." "id${t}pattern${t}x\.[0-9]+"); K size one
+form=("id${t}of${t}name" "id${t}kind${t}one" "id${t}description${t}The name." "id${t}pattern${t}x\.[0-9]+"); K size one
 fresh "${form[@]}"
 data "x.1${t}size${t}a" "y.2${t}size${t}b"
 cmd "$x"
@@ -202,7 +202,7 @@ data "x.1${t}id${t}x.1"
 cmd "$x"
 check "a key of name is not a key of an entry" "$(code 1 && err "FAIL $x:2: id is not a key of an entry in the form"; echo $?)"
 
-form=("id${t}of${t}name" "id${t}kind${t}one" "id${t}meaning${t}The name." "id${t}kept${t}yes"); K tags list kept yes
+form=("id${t}of${t}name" "id${t}kind${t}one" "id${t}description${t}The name." "id${t}kept${t}yes"); K tags list kept yes
 fresh "${form[@]}"
 data "a${t}tags${t}p" "a${t}tags${t}q" "b${t}tags${t}r"
 cp "$x" "$tmp/old.tsv"
@@ -215,8 +215,8 @@ cmd "$x"
 check "without --before, kept is not judged" "$(code 0; echo $?)"
 
 fresh "-${t}form${t}rows" "-${t}list${t}results" "-${t}columns${t}at" "-${t}columns${t}result" \
-    "at${t}of${t}column" "at${t}kind${t}one" "at${t}meaning${t}When." "at${t}type${t}number" \
-    "result${t}of${t}column" "result${t}kind${t}one" "result${t}meaning${t}The result." "result${t}values${t}ok"
+    "at${t}of${t}column" "at${t}kind${t}one" "at${t}description${t}When." "at${t}type${t}number" \
+    "result${t}of${t}column" "result${t}kind${t}one" "result${t}description${t}The result." "result${t}values${t}ok"
 sed -i "/^-${t}list${t}items\$/d; /^-${t}name${t}id\$/d" "$fx"
 printf '%s\n' "# format: x.v0.01" "# columns: at, result" "1.5${t}ok" "x${t}no" >"$x"
 cmd "$x"

@@ -1,5 +1,5 @@
 # form の form。form は 1 つの形式の file の key を示す。form の entry - は form 全体の key を持ち、ほかの各 entry は、その形式の file の key である。
-format: master.v0.03
+format: master.v0.04
 list: keys
 name: key
 format-key: format
@@ -7,65 +7,75 @@ keys:
 - key: form
   of: file
   kind: one
-  meaning: 'file の形。entries か rows。これを示さない form は entries の形である。'
+  description: 'file の形。entries か rows。これを示さない form は entries の形である。'
   values:
   - entries
   - rows
+  judges: 'yes'
 - key: list
   of: file
   kind: one
-  meaning: 'file の値（view が示す map）の中で、entry か行が置かれる key。これが無い form は、entry - の key だけを示す。'
+  description: 'file の値（view が示す map）の中で、entry か行が置かれる key。これが無い form は、entry - の key だけを示す。'
+  judges: 'yes'
 - key: name
   of: file
   kind: one
-  meaning: 'file の値の中で、entry の名前が置かれる key。'
+  description: 'file の値の中で、entry の名前が置かれる key。'
+  judges: 'yes'
 - key: format-key
   of: file
   kind: one
-  meaning: 'file の値の中で、形式の名が置かれる key。これが無い form は、そこに形式の名を置かない。'
+  description: 'file の値の中で、形式の名が置かれる key。これが無い form は、そこに形式の名を置かない。'
+  judges: 'yes'
 - key: columns
   of: file
   kind: list
-  meaning: 'rows の形の file の column を、その順に並べた物。file の行 # columns: が、そのように名指す。'
+  description: 'rows の形の file の column を、その順に並べた物。file の行 # columns: が、そのように名指す。'
   min-count: '1'
   unique: entry
+  judges: 'yes'
 - key: of
   of: entry
   kind: one
   needed: 'yes'
-  meaning: 'key が置かれる所。file は entry - の中、entry はほかの各 entry の中、column は rows の form の column、name は各 entry の名前（key の行が名前を判定する）。'
+  description: 'key が置かれる所。file は entry - の中、entry はほかの各 entry の中、column は rows の form の column、name は各 entry の名前（key の行が名前を判定する）。'
   values:
   - file
   - entry
   - column
   - name
+  judges: 'yes'
 - key: kind
   of: entry
   kind: one
   needed: 'yes'
-  meaning: 'key が持つ値の数。one は 1 行。list は値ごとに 1 行で、空の list は値が空の 1 行。'
+  description: 'key が持つ値の数。one は 1 行。list は値ごとに 1 行で、空の list は値が空の 1 行。'
   values:
   - one
   - list
+  judges: 'yes'
 - key: needed
   of: entry
   kind: one
-  meaning: 'entry -（file の時）か各 entry（entry の時）が key を必ず持つ時は yes。持たなくてもよい時は no か、示さない。'
+  description: 'entry -（file の時）か各 entry（entry の時）が key を必ず持つ時は yes。持たなくてもよい時は no か、示さない。'
   values:
   - 'yes'
   - 'no'
-- key: meaning
+  judges: 'yes'
+- key: description
   of: entry
   kind: one
   needed: 'yes'
-  meaning: 'key が持つ物を、1 行で言う。'
+  description: 'key が持つ物を、1 行で言う。'
   view: japanese
+  judges: 'no'
 - key: values
   of: entry
   kind: list
-  meaning: 'key が持ち得る値。1 行に 1 つ。'
+  description: 'key が持ち得る値。1 行に 1 つ。'
   min-count: '1'
   unique: entry
+  judges: 'yes'
 - key: type
   of: entry
   kind: one
@@ -75,62 +85,81 @@ keys:
   - yes-no
   - name
   - path
-  meaning: '各値の type。示さない時は text。ほかに number、yes-no、name、path。'
+  description: '各値の type。示さない時は text。ほかに number、yes-no、name、path。'
+  judges: 'yes'
 - key: pattern
   of: entry
   kind: one
-  meaning: '各値の全体が合う、awk の拡張正規表現。'
+  description: '各値の全体が合う、awk の拡張正規表現。'
+  judges: 'yes'
 - key: min
   of: entry
   kind: one
   type: number
-  meaning: 'number の最小の値か、ほかの値の最小の文字数。'
+  description: 'number の最小の値か、ほかの値の最小の文字数。'
+  judges: 'yes'
 - key: max
   of: entry
   kind: one
   type: number
-  meaning: 'number の最大の値か、ほかの値の最大の文字数。'
+  description: 'number の最大の値か、ほかの値の最大の文字数。'
+  judges: 'yes'
 - key: unique
   of: entry
   kind: one
   values:
   - 'yes'
   - entry
-  meaning: 'file が key の各値を 1 度だけ持つ時は yes。各 entry が key の各値を 1 度だけ持つ時は entry。'
+  description: 'file が key の各値を 1 度だけ持つ時は yes。各 entry が key の各値を 1 度だけ持つ時は entry。'
+  judges: 'yes'
 - key: refers
   of: entry
   kind: one
   values:
   - file
-  meaning: '各値が同じ file の entry の名前である時は file。'
+  description: '各値が同じ file の entry の名前である時は file。'
+  judges: 'yes'
 - key: exists
   of: entry
   kind: one
   values:
   - file
-  meaning: '各値が、file の folder から見た場所で、そこに在る時は file。'
+  description: '各値が、file の folder から見た場所で、そこに在る時は file。'
+  judges: 'yes'
 - key: min-count
   of: entry
   kind: one
   type: number
   min: '1'
-  meaning: 'kind が list の key の値の最小の数。その key を持つ各 entry で数える。'
+  description: 'kind が list の key の値の最小の数。その key を持つ各 entry で数える。'
+  judges: 'yes'
 - key: loop
   of: entry
   kind: one
   values:
   - 'no'
-  meaning: 'key の値を辿って、entry から、各値が名指す同じ file の entry へ進む時、途中で通った entry に戻る事が無い時は no。'
+  description: 'key の値を辿って、entry から、各値が名指す同じ file の entry へ進む時、途中で通った entry に戻る事が無い時は no。'
+  judges: 'yes'
 - key: kept
   of: entry
   kind: one
   values:
   - 'yes'
-  meaning: '変える前の file の key の各値が、変えた後の file に、同じ key の値として在る時は yes。name の key では、各 entry の名前。前の file を渡した時に判定する。'
+  description: '変える前の file の key の各値が、変えた後の file に、同じ key の値として在る時は yes。name の key では、各 entry の名前。前の file を渡した時に判定する。'
+  judges: 'yes'
 - key: view
   of: entry
   kind: one
   values:
   - japanese
   - characters
-  meaning: 'file の view が key の各値をどう示すか。japanese は、日本語の library による日本語。characters は、U+ の形の text をその文字で示す。これが無い key の値（code や id など）は、そのまま示す。'
+  description: 'file の view が key の各値をどう示すか。japanese は、日本語の library による日本語。characters は、U+ の形の text をその文字で示す。これが無い key の値（code や id など）は、そのまま示す。'
+  judges: 'no'
+- key: judges
+  of: entry
+  kind: one
+  description: 'yes は、form の中のその key の行が、その形式の file の判定に加わる時。その行を変えると、形式に新しい名を付ける（definition の def.v0.25）。no は、行が説明するだけか、表示するだけの時。master form の中で、form の各 key に置く。これが無い key は yes として扱う。'
+  values:
+  - 'yes'
+  - 'no'
+  judges: 'yes'

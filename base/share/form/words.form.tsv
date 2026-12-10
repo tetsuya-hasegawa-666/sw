@@ -1,4 +1,4 @@
-# format: master.v0.03
+# format: master.v0.04
 # The form of the table of the words (words.tsv): 1 row for each word that, typed first on the line of an interactive
 # bash and then Tab, becomes the full path of a command of base/; the word and the place of the command, seen from the
 # folder of the table.
@@ -9,11 +9,11 @@
 -	columns	command
 word	of	column
 word	kind	one
-word	meaning	The word to type first on the line, before Tab.
+word	description	The word to type first on the line, before Tab.
 word	pattern	[a-z][a-z0-9]*(-[a-z0-9]+)*
 word	unique	yes
 command	of	column
 command	kind	one
-command	meaning	The place of the command that the word becomes, seen from the folder of the table.
+command	description	The place of the command that the word becomes, seen from the folder of the table.
 command	type	path
 command	exists	file

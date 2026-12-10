@@ -1,10 +1,10 @@
 # format: forms.v0.01
 # The table of the forms of base/: the place of the form of each format, seen from this folder.
 # columns: format, form
-master.v0.03	form/master.form.tsv
+master.v0.04	form/master.form.tsv
 forms.v0.01	form/forms.form.tsv
 definition.v0.02	form/definition.form.tsv
 japanese.v0.02	form/japanese.form.tsv
 places.v0.02	form/places.form.tsv
 words.v0.01	form/words.form.tsv
-env.v0.01	form/env.form.tsv
+env.v0.02	form/env.form.tsv

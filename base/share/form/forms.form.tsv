@@ -1,4 +1,4 @@
-# format: master.v0.03
+# format: master.v0.04
 # The form of the table of the forms (forms.tsv): 1 row for each format, its name and the place of its form, seen
 # from the folder of the table.
 -	form	rows
@@ -8,11 +8,11 @@
 -	columns	form
 format	of	column
 format	kind	one
-format	meaning	The name of a format, the item def.v0.24 of definition.tsv.
+format	description	The name of a format, the item def.v0.24 of definition.tsv.
 format	pattern	[a-z][a-z0-9]*(-[a-z0-9]+)*\.v[0-9]+\.(0[1-9]|[1-9][0-9]+)
 format	unique	yes
 form	of	column
 form	kind	one
-form	meaning	The place of the form of the format, seen from the folder of the table.
+form	description	The place of the form of the format, seen from the folder of the table.
 form	type	path
 form	exists	file

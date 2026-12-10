@@ -1,4 +1,4 @@
-# format: master.v0.03
+# format: master.v0.04
 # The form of the library of the Japanese of the texts of the views (var/japanese.tsv): 1 row for each English text,
 # the text and its Japanese in the U+ form.
 -	form	rows
@@ -8,11 +8,11 @@
 -	columns	japanese
 english	of	column
 english	kind	one
-english	meaning	An English text of a view, as the view holds it.
+english	description	An English text of a view, as the view holds it.
 english	pattern	[ -~]+
 english	unique	yes
 japanese	of	column
 japanese	kind	one
-japanese	meaning	The Japanese of the text in the U+ form: ASCII, each character outside ASCII as (U+XXXX) of 4 to 6 hex digits, and ( before U+ as (U+0028), which lib/uplus-decode.awk gives back.
+japanese	description	The Japanese of the text in the U+ form: ASCII, each character outside ASCII as (U+XXXX) of 4 to 6 hex digits, and ( before U+ as (U+0028), which lib/uplus-decode.awk gives back.
 japanese	pattern	([ -')-~]|\(+($|[ -')-TV-~]|U($|[ -*,-~])|U\+[0-9A-F]{4,6}\)))+
 japanese	view	characters

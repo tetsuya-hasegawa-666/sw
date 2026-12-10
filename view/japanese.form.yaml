@@ -1,5 +1,5 @@
 # view の text の日本語の library（var/japanese.tsv）の form。英語の text ごとに 1 行で、その text と、U+ の形の日本語を持つ。
-format: master.v0.03
+format: master.v0.04
 form: rows
 list: texts
 format-key: format
@@ -10,12 +10,12 @@ keys:
 - key: english
   of: column
   kind: one
-  meaning: 'view の英語の text。view が持つ形のまま。'
+  description: 'view の英語の text。view が持つ形のまま。'
   pattern: '[ -~]+'
   unique: 'yes'
 - key: japanese
   of: column
   kind: one
-  meaning: 'U+ の形の、その text の日本語。ASCII で、ASCII の外の各文字を 4〜6 桁の 16 進の (U+XXXX) に、U+ の前の ( を (U+0028) にする。lib/uplus-decode.awk が元に戻す。'
+  description: 'U+ の形の、その text の日本語。ASCII で、ASCII の外の各文字を 4〜6 桁の 16 進の (U+XXXX) に、U+ の前の ( を (U+0028) にする。lib/uplus-decode.awk が元に戻す。'
   pattern: ([ -')-~]|\(+($|[ -')-TV-~]|U($|[ -*,-~])|U\+[0-9A-F]{4,6}\)))+
   view: characters

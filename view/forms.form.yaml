@@ -1,5 +1,5 @@
 # form の表（forms.tsv）の form。形式ごとに 1 行で、形式の名と、表の folder から見たその form の場所を持つ。
-format: master.v0.03
+format: master.v0.04
 form: rows
 list: forms
 format-key: format
@@ -10,12 +10,12 @@ keys:
 - key: format
   of: column
   kind: one
-  meaning: '形式の名。definition.tsv の項目 def.v0.24。'
+  description: '形式の名。definition.tsv の項目 def.v0.24。'
   pattern: '[a-z][a-z0-9]*(-[a-z0-9]+)*\.v[0-9]+\.(0[1-9]|[1-9][0-9]+)'
   unique: 'yes'
 - key: form
   of: column
   kind: one
-  meaning: 'その形式の form の場所。表の folder から見る。'
+  description: 'その形式の form の場所。表の folder から見る。'
   type: path
   exists: file
