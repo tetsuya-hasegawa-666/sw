@@ -13,7 +13,7 @@ check() {
     n=$((n + 1))
     if [ "$2" = 0 ]; then echo "ok $n - $1"; else echo "not ok $n - $1"; bad=$((bad + 1)); fi
 }
-same() { [ "$(run "$1")" = "$(printf '%b' "$2")" ]; }
+same() { cmp -s <(run "$1") <(printf '%b\n' "$2"); }
 utf8() { same "$1" 'error not UTF-8'; }
 
 check "a character outside ASCII becomes (U+XXXX), and ( before U+ becomes (U+0028)" "$(same 'a \346\261\272 (U+1) b\nplain\n' 'a (U+6C7A) (U+0028)U+1) b\nplain'; echo $?)"

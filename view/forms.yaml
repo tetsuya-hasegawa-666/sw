@@ -5,7 +5,7 @@ forms:
   form: form/master.form.tsv
 - format: forms.v0.01
   form: form/forms.form.tsv
-- format: definition.v0.02
+- format: definition.v0.03
   form: form/definition.form.tsv
 - format: japanese.v0.02
   form: form/japanese.form.tsv

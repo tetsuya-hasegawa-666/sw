@@ -1,4 +1,4 @@
-format: definition.v0.02
+format: definition.v0.03
 items:
 - id: def.v0.01
   name: '定義'
@@ -30,7 +30,7 @@ items:
   state: '提案'
 - id: def.v0.04
   name: '検証できる'
-  meaning: 'どの項目の factor を辿っても、循環せずに、起点の項目に着く。起点の項目は、この体系の program が自分で確かめる。'
+  meaning: 'どの項目の factor を辿っても、循環せずに、起点の項目に着く。起点の各項目は、それを確かめるこの体系の program の test を checked-by で名指す。program は、この形で全ての項目を、PASS か FAIL に自分で判定する。'
   why: '終わらない確かめや、何も確かめない項目で終わる確かめでは、項目が正しいかが分からない。'
   capability: '各項目は、その factor を終わりまで辿る事で、PASS か FAIL かを判定できる。'
   factor:
@@ -38,16 +38,21 @@ items:
   - def.v0.20
   - def.v0.24
   - def.v0.26
+  - def.v0.28
+  checked-by:
+  - ../test/judge.sh
   state: '提案'
 - id: def.v0.05
   name: '維持できる'
-  meaning: '項目を足す、変える、やめるのは、この体系の command だけで行う。command は全ての id を残し、変えるたびに確かめを流す。'
+  meaning: '項目を足す、変える、やめるのは、この体系の command で行う。command は項目を取り除かず、結果を前の file と共に確かめて、通った時だけ file を書く。ほかの方法でした変更は、同じ確かめで判定する。'
   why: '手で変えた file や、id を失った file は、その項目への参照を、知らせ無しに壊す。'
   capability: '変えるたびに、体系は規則を守ったままで、全ての参照が正しいままになる。'
   factor:
   - def.v0.21
   - def.v0.14
   - def.v0.25
+  checked-by:
+  - ../test/entry-set.sh
   state: '提案'
 - id: def.v0.06
   name: 'ID'
@@ -128,82 +133,128 @@ items:
   meaning: '要素 id か name の値は、1 つの項目だけが持つ。'
   why: '同じ id か同じ名前を持つ 2 つの項目は、見分けられない。'
   capability: 'id か名前で、1 つの項目だけが見つかる。'
+  checked-by:
+  - ../test/check.sh
   state: '提案'
 - id: def.v0.15
   name: 'ID の形'
   meaning: 'id は def.vN.NN の形（例 def.v0.01）。vN は項目を初めて定義した形式 definition の系で、N は 1 桁以上。NN はその系の中の項目の番号で、01〜99 は 2 桁、100 からは要るだけの桁にし、先頭の 0 は 01〜09 の時だけ付ける。番号が増えても id を変えないためである。新しい項目は、その系で使われた最大の番号（retired の項目の番号も含む）に 1 を足した番号を取り、番号は 2 度使わない。id は、番号を数として比べて並べる。'
   why: '1 つの形の code は script で見つけられ、名前と取り違えられない。'
   capability: 'id を名前と見分け、1 つの pattern で見つけられる。'
+  checked-by:
+  - ../test/check.sh
   state: '提案'
 - id: def.v0.16
   name: '名前の形'
   meaning: '名前は、小文字の a〜z と数字で、語を - でつなぎ、文字で始まる。'
   why: '1 つの形の名前は、shell でも、awk でも、file の名前の中でも、同じに読まれる。'
   capability: '名前を、そのまま command と file の名前に使える。'
+  checked-by:
+  - ../test/check.sh
   state: '提案'
 - id: def.v0.17
   name: '必須'
-  meaning: '各項目は、name、meaning、why、capability、state を 1 つずつ持つ。factor は 1 行以上持つが、起点の項目は持たない。replaced-by は多くて 1 行。'
+  meaning: '各項目は、name、meaning、why、capability、state を 1 つずつ持つ。factor は 1 行以上持つが、起点の項目は持たず、checked-by を 1 行以上持つ。replaced-by は多くて 1 行。'
   why: 'どれかが無い項目は、この体系の言う形で、読む事も、判定する事も、保つ事もできない。'
   capability: 'どの項目も、同じ形で読める。'
+  checked-by:
+  - ../test/form.sh
+  - ../test/check.sh
+  - ../test/judge.sh
   state: '提案'
 - id: def.v0.18
   name: '参照'
   meaning: 'factor か replaced-by の値は、この体系の項目の id である。'
   why: '無い項目への参照は辿れない。'
   capability: 'どの参照も、体系の中で辿れる。'
+  checked-by:
+  - ../test/check.sh
   state: '提案'
 - id: def.v0.19
   name: '定義された要素'
   meaning: '各行の要素（2 つ目の値）は、この体系の項目の名前である。'
   why: '定義されていない要素は、読む人によって違う意味に読まれる。'
   capability: 'file の全ての要素の意味が、その file の中に在る。'
+  checked-by:
+  - ../test/form.sh
+  - ../test/judge.sh
   state: '提案'
 - id: def.v0.20
   name: '循環しない'
   meaning: '項目から factor を辿って、途中で通った項目に戻る事は無い。'
   why: '元の所に戻る確かめは終わらず、何も分からない。'
   capability: 'factor を辿る事は、必ず終わる。'
+  checked-by:
+  - ../test/check.sh
   state: '提案'
 - id: def.v0.21
   name: 'ID の保持'
   meaning: '変える前の file の全ての id が、変えた後の file に在る。'
   why: '消された id は、その項目への参照を壊し、ほかの項目にまた付けられるかもしれない。'
   capability: '一度した参照は、同じ項目への参照のままである。'
+  checked-by:
+  - ../test/check.sh
+  - ../test/entry-set.sh
   state: '提案'
 - id: def.v0.22
   name: 'ステートの値'
   meaning: 'state は、proposed（提案）、adopted（採用）、retired（廃止）のどれかの語である。'
   why: 'ほかの語の state は、効いているかどうかが分からない。'
   capability: '項目が効いているかを、3 つの語の 1 つから読める。'
+  checked-by:
+  - ../test/check.sh
   state: '提案'
 - id: def.v0.23
   name: 'file の形'
   meaning: 'file は ASCII の text で、行の終わりは LF。1 行目は「# format: 」と形式の名（definition.vN.MM）で、注釈の後の各行は、id、要素、値を 1 つの tab で区切って持つ。'
   why: '1 通りにしか読めない file は、どの PC でも、どの読む人にも、同じ項目を渡す。'
   capability: 'shell と awk を持つ読む人は誰でも、項目を 1 行ずつ読める。'
+  checked-by:
+  - ../test/ascii.sh
+  - ../test/tree.sh
+  - ../test/form.sh
   state: '提案'
 - id: def.v0.24
   name: '形式の名'
   meaning: '形式の名は NAME.vN.MM の形（例 definition.v0.01）。NAME は小文字と数字の英語の語を - でつないだ物、vN はその系、MM はその系の中の版。N は 1 桁以上、MM は 01〜99 は 2 桁、100 からは要るだけの桁にし、先頭の 0 は 01〜09 の時だけ付ける。'
   why: 'file は、自分を読む form を 1 行目で名指す。名が決まった形を持たないと、file がどの form と、その form のどの変更を守るのかが分からない。'
   capability: 'file の 1 行目で、その file が守る form と、form の変更が分かる。'
+  checked-by:
+  - ../test/check.sh
   state: '提案'
 - id: def.v0.25
   name: '形式の版'
   meaning: 'form の規則（master form が judges yes の印を付けた key の行）を変えると、形式に新しい名を付ける。description のような、ほかの行を変えても名は変えない。提案の系である系 0 では次の版。系 1 からは、前の form を守る file が後の form を破り得る時は新しい系の版 01、そうでない時は次の版。'
   why: 'form が名を変えずに変わると、file は書かれた時と違う規則で判断され、file の誤りと規則の変更の見分けが付かない。'
   capability: 'form の変更が形式の名で分かり、file は 1 行目が名指す form を守る。'
+  checked-by:
+  - ../test/version.sh
   state: '提案'
 - id: def.v0.26
   name: 'file の名'
   meaning: 'file の名は、その形式と form を示す。形式 NAME.vN.MM の file は NAME.tsv、その form は form の表が名指す NAME.form.tsv。form の form である master form は master.form.tsv で、form としてだけ在り、file の master.tsv を持たない。名は vN.MM を持たない。それは file の 1 行目と表が持つ。'
   why: '人は、開かずに、file の名でその file が守る form を、form の名でその form の file を知る。名に vN.MM が在ると、1 行目が示す事をもう一度示す事になる。'
   capability: 'base/ の各 file の form と、各 form の file が名だけで見つかり、この体系の program が名を確かめる。'
+  checked-by:
+  - ../test/check.sh
   state: '提案'
 - id: def.v0.27
   name: '外部導入'
   meaning: 'source がこの体系で定義されない物は、外部導入である。ただし、次の 2 つが共に成り立つ物は、外部導入ではない。この体系が、その source が指定する変更の自由度の範囲の内だけでそれを使う事。この体系が単独で、オフラインでそれを使える環境が備わっている事。外部導入でない物は、sw の外の物の file の entry として、その source、sw がその自由度の内に留まる方法、それが備わっている事を示す probe を持つ。'
   why: 'この規則が無いと、shell や awk を使う事が全て外の物を使う事になり、standalone な体系は 1 つも無い。この規則で、standalone を壊す物と壊さない物が分かれる。'
   capability: 'この体系が使い、定義しない物ごとに、standalone を壊す外部導入か、そうでないかを判定できる。'
+  checked-by:
+  - ../test/env.sh
+  state: '提案'
+- id: def.v0.28
+  name: '確かめる test'
+  meaning: 'この体系の program がその項目を正しく確かめる事を示す、この体系の test。file の folder から見た場所を、1 行に 1 つ。起点の各項目は 1 つ以上持つ。factor を持つ項目も持てる。'
+  why: 'test を名指さない起点の項目は、人だけが確かめる事になり、その確かめが無い時や壊れた時に、誰も気付かない。'
+  capability: '各項目を、その項目と factor の項目が名指す test を流して、PASS か FAIL に判定できる。無い test は、無いと分かる。'
+  factor:
+  - def.v0.17
+  - def.v0.23
+  checked-by:
+  - ../test/check.sh
+  - ../test/judge.sh
   state: '提案'

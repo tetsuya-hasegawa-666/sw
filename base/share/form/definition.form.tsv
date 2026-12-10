@@ -38,6 +38,12 @@ factor	description	The element factor, the item def.v0.11 of definition.tsv.
 factor	refers	file
 factor	unique	entry
 factor	loop	no
+checked-by	of	entry
+checked-by	kind	list
+checked-by	description	The element checked-by, the item def.v0.28 of definition.tsv.
+checked-by	type	path
+checked-by	exists	file
+checked-by	unique	entry
 state	of	entry
 state	kind	one
 state	needed	yes

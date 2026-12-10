@@ -25,16 +25,12 @@ texts:
   japanese: 'どの要素の意味も、ほかの項目と同じ形で、体系の中で読める。'
 - english: checkable
   japanese: '検証できる'
-- english: Following the factor of any item reaches, without a loop, items of the start point, which the program of this system checks by itself.
-  japanese: 'どの項目の factor を辿っても、循環せずに、起点の項目に着く。起点の項目は、この体系の program が自分で確かめる。'
 - english: A check that never ends, or that ends at an item that nothing checks, does not tell whether an item is right.
   japanese: '終わらない確かめや、何も確かめない項目で終わる確かめでは、項目が正しいかが分からない。'
 - english: Each item is judged PASS or FAIL by following its factor to the end.
   japanese: '各項目は、その factor を終わりまで辿る事で、PASS か FAIL かを判定できる。'
 - english: maintainable
   japanese: '維持できる'
-- english: An item is added, changed or retired only by the command of this system, which keeps every id and runs the check after each change.
-  japanese: '項目を足す、変える、やめるのは、この体系の command だけで行う。command は全ての id を残し、変えるたびに確かめを流す。'
 - english: A file that is changed by hand, or that loses an id, breaks the references to it without a sign.
   japanese: '手で変えた file や、id を失った file は、その項目への参照を、知らせ無しに壊す。'
 - english: After each change the system keeps its rules, and every reference stays true.
@@ -127,8 +123,6 @@ texts:
   japanese: '名前を、そのまま command と file の名前に使える。'
 - english: needed
   japanese: '必須'
-- english: Each item holds name, meaning, why, capability and state once; factor on 1 line or more, but an item of the start point holds none; replaced-by on 1 line at most.
-  japanese: '各項目は、name、meaning、why、capability、state を 1 つずつ持つ。factor は 1 行以上持つが、起点の項目は持たない。replaced-by は多くて 1 行。'
 - english: An item without one of them cannot be read, judged or kept as this system says.
   japanese: 'どれかが無い項目は、この体系の言う形で、読む事も、判定する事も、保つ事もできない。'
 - english: Every item is read in the same way.
@@ -505,3 +499,19 @@ texts:
   japanese: 'POSIX.1（IEEE Std 1003.1）の Shell and Utilities が各 command を示す。mktemp は GNU coreutils か uutils coreutils が出し、その manual が示す。'
 - english: sw runs each command as it is, by its manual, and changes no file of it.
   japanese: 'sw は各 command を、manual の通りに、そのまま動かす。その file は変えない。'
+- english: Following the factor of any item reaches, without a loop, items of the start point, each of which names with checked-by the tests of the program of this system that checks it; the program judges every item so, PASS or FAIL, by itself.
+  japanese: 'どの項目の factor を辿っても、循環せずに、起点の項目に着く。起点の各項目は、それを確かめるこの体系の program の test を checked-by で名指す。program は、この形で全ての項目を、PASS か FAIL に自分で判定する。'
+- english: An item is added, changed or retired by the command of this system, which takes no item out and writes the file only when the check passes its result, with the file before; a change that is made in another way is judged by the same check.
+  japanese: '項目を足す、変える、やめるのは、この体系の command で行う。command は項目を取り除かず、結果を前の file と共に確かめて、通った時だけ file を書く。ほかの方法でした変更は、同じ確かめで判定する。'
+- english: Each item holds name, meaning, why, capability and state once; factor on 1 line or more, but an item of the start point holds none, and holds checked-by on 1 line or more; replaced-by on 1 line at most.
+  japanese: '各項目は、name、meaning、why、capability、state を 1 つずつ持つ。factor は 1 行以上持つが、起点の項目は持たず、checked-by を 1 行以上持つ。replaced-by は多くて 1 行。'
+- english: checked-by
+  japanese: '確かめる test'
+- english: 'The tests of this system that tell that its program checks the item rightly: the place of each, seen from the folder of the file, 1 on each line. Each item of the start point has 1 or more; an item with a factor may have them too.'
+  japanese: 'この体系の program がその項目を正しく確かめる事を示す、この体系の test。file の folder から見た場所を、1 行に 1 つ。起点の各項目は 1 つ以上持つ。factor を持つ項目も持てる。'
+- english: An item of the start point that names no test is checked by a person only, and nobody sees when its check is missing or broken.
+  japanese: 'test を名指さない起点の項目は、人だけが確かめる事になり、その確かめが無い時や壊れた時に、誰も気付かない。'
+- english: Each item is judged PASS or FAIL by running the tests that it and the items of its factor name, and a test that is not there is told.
+  japanese: '各項目を、その項目と factor の項目が名指す test を流して、PASS か FAIL に判定できる。無い test は、無いと分かる。'
+- english: The element checked-by, the item def.v0.28 of definition.tsv.
+  japanese: '要素 checked-by。definition.tsv の項目 def.v0.28。'

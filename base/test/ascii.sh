@@ -11,8 +11,10 @@ trap 'rm -rf "$tmp"' EXIT
 n=0
 bad=0
 t=$'\t'
+# A CR: it is written outside $( ), as the bash of Git for Windows loses a CR that is written inside $( ).
+cr=$'\r'
 # ascii_text of each text given, 1 line each.
-text() { ASCII_TEXTS=$(printf '%s\n' "$@") LC_ALL=C awk -v BINMODE=3 -f "$lib/ascii.awk" --source 'BEGIN { n = split(ENVIRON["ASCII_TEXTS"], s, "\n"); for (i = 1; i <= n; i++) print ascii_text(s[i]) }'; }
+text() { printf '%s\n' "$@" >"$tmp/texts"; LC_ALL=C awk -v BINMODE=3 -f "$lib/ascii.awk" --source 'BEGIN { while ((getline s < ARGV[1]) > 0) print ascii_text(s); exit }' "$tmp/texts"; }
 # ascii_file of the file given, and the numbers of its lines, in 1 line.
 lines() { LC_ALL=C awk -v BINMODE=3 -f "$lib/ascii.awk" --source 'BEGIN { n = ascii_file(ARGV[1]); s = n; for (i = 1; i <= n; i++) s = s " " ASCII_AT[i]; print s; exit }' "$1"; }
 check() {
@@ -21,7 +23,7 @@ check() {
 }
 
 check "a text of printable ASCII characters and tabs is ASCII, from the space to ~" "$([ "$(text "a b${t}~ !" "x")" = "$(printf '1\n1')" ]; echo $?)"
-check "UTF-8, a control character, DEL and a CR are not" "$([ "$(text "caf"$'\303\251' "a"$'\001' "a"$'\177' "a"$'\r')" = "$(printf '0\n0\n0\n0')" ]; echo $?)"
+check "UTF-8, a control character, DEL and a CR are not" "$([ "$(text "caf"$'\303\251' "a"$'\001' "a"$'\177' "a$cr")" = "$(printf '0\n0\n0\n0')" ]; echo $?)"
 printf '%s\n' "# format: x.v0.01" "a${t}b"$'\303\251' "ok" "c"$'\r' >"$tmp/a.tsv"
 check "ascii_file gives the number of the lines that are not ASCII, and their numbers" "$([ "$(lines "$tmp/a.tsv")" = "2 2 4" ]; echo $?)"
 printf '%s\n' "# format: x.v0.01" "a${t}b" >"$tmp/b.tsv"

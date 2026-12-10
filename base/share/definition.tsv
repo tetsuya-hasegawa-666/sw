@@ -1,4 +1,4 @@
-# format: definition.v0.02
+# format: definition.v0.03
 def.v0.01	name	definition
 def.v0.01	meaning	An item is defined when its rules are kept standalone: it is read, checked and changed by this system alone, with no external introduction.
 def.v0.01	why	A rule that needs a thing outside the system breaks when that thing changes or is missing, as on another PC.
@@ -22,21 +22,24 @@ def.v0.03	capability	The meaning of every element is read in the system, in the 
 def.v0.03	factor	def.v0.19
 def.v0.03	state	proposed
 def.v0.04	name	checkable
-def.v0.04	meaning	Following the factor of any item reaches, without a loop, items of the start point, which the program of this system checks by itself.
+def.v0.04	meaning	Following the factor of any item reaches, without a loop, items of the start point, each of which names with checked-by the tests of the program of this system that checks it; the program judges every item so, PASS or FAIL, by itself.
 def.v0.04	why	A check that never ends, or that ends at an item that nothing checks, does not tell whether an item is right.
 def.v0.04	capability	Each item is judged PASS or FAIL by following its factor to the end.
 def.v0.04	factor	def.v0.18
 def.v0.04	factor	def.v0.20
 def.v0.04	factor	def.v0.24
 def.v0.04	factor	def.v0.26
+def.v0.04	factor	def.v0.28
+def.v0.04	checked-by	../test/judge.sh
 def.v0.04	state	proposed
 def.v0.05	name	maintainable
-def.v0.05	meaning	An item is added, changed or retired only by the command of this system, which keeps every id and runs the check after each change.
+def.v0.05	meaning	An item is added, changed or retired by the command of this system, which takes no item out and writes the file only when the check passes its result, with the file before; a change that is made in another way is judged by the same check.
 def.v0.05	why	A file that is changed by hand, or that loses an id, breaks the references to it without a sign.
 def.v0.05	capability	After each change the system keeps its rules, and every reference stays true.
 def.v0.05	factor	def.v0.21
 def.v0.05	factor	def.v0.14
 def.v0.05	factor	def.v0.25
+def.v0.05	checked-by	../test/entry-set.sh
 def.v0.05	state	proposed
 def.v0.06	name	id
 def.v0.06	meaning	The code of an item: the first value of each of its lines, held by no other item, never changed, and never given to another item, even when the item is retired.
@@ -100,69 +103,98 @@ def.v0.14	name	unique
 def.v0.14	meaning	A value of the element id or name is held by 1 item only.
 def.v0.14	why	2 items with the same id or the same name cannot be told apart.
 def.v0.14	capability	An id or a name finds 1 item only.
+def.v0.14	checked-by	../test/check.sh
 def.v0.14	state	proposed
 def.v0.15	name	id-form
 def.v0.15	meaning	An id is def.vN.NN, such as def.v0.01: vN is the series of the format definition in which the item is first defined, N of 1 digit or more; NN is the number of the item in its series, of 2 digits from 01 to 99 and of more digits from 100, with a 0 at its start only from 01 to 09, so that no id changes when the numbers grow. A new item takes the largest number used in its series, by retired items too, plus 1, and no number is used again. Ids are put in order by their numbers, compared as numbers.
 def.v0.15	why	A code of 1 form is found by a script, and is not taken for a name.
 def.v0.15	capability	An id is told apart from a name, and is found with 1 pattern.
+def.v0.15	checked-by	../test/check.sh
 def.v0.15	state	proposed
 def.v0.16	name	name-form
 def.v0.16	meaning	A name is of small letters a to z and digits, its words joined by -, and starts with a letter.
 def.v0.16	why	A name of 1 form is read the same in a shell, in awk and in the name of a file.
 def.v0.16	capability	A name is used as it is, in a command and in the name of a file.
+def.v0.16	checked-by	../test/check.sh
 def.v0.16	state	proposed
 def.v0.17	name	needed
-def.v0.17	meaning	Each item holds name, meaning, why, capability and state once; factor on 1 line or more, but an item of the start point holds none; replaced-by on 1 line at most.
+def.v0.17	meaning	Each item holds name, meaning, why, capability and state once; factor on 1 line or more, but an item of the start point holds none, and holds checked-by on 1 line or more; replaced-by on 1 line at most.
 def.v0.17	why	An item without one of them cannot be read, judged or kept as this system says.
 def.v0.17	capability	Every item is read in the same way.
+def.v0.17	checked-by	../test/form.sh
+def.v0.17	checked-by	../test/check.sh
+def.v0.17	checked-by	../test/judge.sh
 def.v0.17	state	proposed
 def.v0.18	name	refers
 def.v0.18	meaning	A value of factor or replaced-by is the id of an item of this system.
 def.v0.18	why	A reference to an item that is not there cannot be followed.
 def.v0.18	capability	Every reference is followed inside the system.
+def.v0.18	checked-by	../test/check.sh
 def.v0.18	state	proposed
 def.v0.19	name	known-element
 def.v0.19	meaning	The element of each line, its second value, is the name of an item of this system.
 def.v0.19	why	An element that is not defined is read in different ways by different readers.
 def.v0.19	capability	Every element of the file has its meaning in the file.
+def.v0.19	checked-by	../test/form.sh
+def.v0.19	checked-by	../test/judge.sh
 def.v0.19	state	proposed
 def.v0.20	name	no-loop
 def.v0.20	meaning	Following factor from an item never comes back to an item already passed on the way.
 def.v0.20	why	A check that comes back to where it was never ends, and tells nothing.
 def.v0.20	capability	Following factor always ends.
+def.v0.20	checked-by	../test/check.sh
 def.v0.20	state	proposed
 def.v0.21	name	kept-ids
 def.v0.21	meaning	Every id of the file before a change is in the file after it.
 def.v0.21	why	An id that is removed breaks the references to it, and may be given again to another item.
 def.v0.21	capability	A reference made once stays a reference to the same item.
+def.v0.21	checked-by	../test/check.sh
+def.v0.21	checked-by	../test/entry-set.sh
 def.v0.21	state	proposed
 def.v0.22	name	state-values
 def.v0.22	meaning	A state is 1 of the words proposed, adopted and retired.
 def.v0.22	why	A state of another word cannot be told to be in force or not.
 def.v0.22	capability	Whether an item is in force is read from 1 of 3 words.
+def.v0.22	checked-by	../test/check.sh
 def.v0.22	state	proposed
 def.v0.23	name	file-form
 def.v0.23	meaning	The file is ASCII text with LF line ends; its first line is # format: and the name of its format, definition.vN.MM, and each line after the comments holds an id, an element and a value, separated by 1 tab.
 def.v0.23	why	A file that is read in only 1 way gives the same items to every reader, on any PC.
 def.v0.23	capability	Any reader with a shell and awk reads the items line by line.
+def.v0.23	checked-by	../test/ascii.sh
+def.v0.23	checked-by	../test/tree.sh
+def.v0.23	checked-by	../test/form.sh
 def.v0.23	state	proposed
 def.v0.24	name	format-name
 def.v0.24	meaning	The name of a format is NAME.vN.MM, such as definition.v0.01: NAME is English words of small letters and digits joined by -, vN is its series and MM its revision in the series; N is 1 digit or more, and MM is 2 digits from 01 to 99 and more digits from 100, with a 0 at its start only from 01 to 09.
 def.v0.24	why	A file names the form that reads it by its first line; a name without a fixed form cannot tell which form, and which change of it, the file keeps.
 def.v0.24	capability	The first line of a file tells the form, and the change of the form, that the file keeps.
+def.v0.24	checked-by	../test/check.sh
 def.v0.24	state	proposed
 def.v0.25	name	format-version
 def.v0.25	meaning	A change of a rule of a form, a line whose key the master form marks with judges yes, gives the format a new name, and a change of another line, such as a description, does not: in the series 0, the series of proposals, the next revision; from the series 1, a new series with the revision 01 when a file that keeps the form before may break the form after, else the next revision.
 def.v0.25	why	When a form changes without a new name, a file is judged by rules that it was not written by, and its break is not told from a change of the rules.
 def.v0.25	capability	A change of a form is told by the name of its format, and a file keeps the form that its first line names.
+def.v0.25	checked-by	../test/version.sh
 def.v0.25	state	proposed
 def.v0.26	name	file-name
 def.v0.26	meaning	The name of a file tells its format and its form: a file of the format NAME.vN.MM is NAME.tsv, and its form, which the table of the forms names, is NAME.form.tsv; the master form, the form of the forms, is master.form.tsv, and is there as a form only, without a file master.tsv. The name holds no vN.MM: the first line of the file and the table hold it.
 def.v0.26	why	A person knows by the name of a file the form that it keeps, and by the name of a form the files that it is for, without opening them; a vN.MM in the name would tell again what the first line tells.
 def.v0.26	capability	The form of each file of base/, and the files of each form, are found by their names alone, and the program of this system checks the names.
+def.v0.26	checked-by	../test/check.sh
 def.v0.26	state	proposed
 def.v0.27	name	external-introduction
 def.v0.27	meaning	A thing whose source is not defined in this system is an external introduction, unless both hold: this system uses it only within the freedom of change that its source gives, and the environment in which this system alone uses it offline is at hand. A thing that is not an external introduction is an entry of the file of the things outside sw, with its source, how sw stays within that freedom, and the probes that tell that it is at hand.
 def.v0.27	why	Without the rule, each use of a shell or of awk counts as a thing outside, and no system is standalone; with it, what breaks standalone is told from what does not.
 def.v0.27	capability	Each thing that this system uses and does not define is judged: an external introduction, which breaks standalone, or not.
+def.v0.27	checked-by	../test/env.sh
 def.v0.27	state	proposed
+def.v0.28	name	checked-by
+def.v0.28	meaning	The tests of this system that tell that its program checks the item rightly: the place of each, seen from the folder of the file, 1 on each line. Each item of the start point has 1 or more; an item with a factor may have them too.
+def.v0.28	why	An item of the start point that names no test is checked by a person only, and nobody sees when its check is missing or broken.
+def.v0.28	capability	Each item is judged PASS or FAIL by running the tests that it and the items of its factor name, and a test that is not there is told.
+def.v0.28	factor	def.v0.17
+def.v0.28	factor	def.v0.23
+def.v0.28	checked-by	../test/check.sh
+def.v0.28	checked-by	../test/judge.sh
+def.v0.28	state	proposed

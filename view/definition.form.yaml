@@ -45,6 +45,13 @@ keys:
   refers: file
   unique: entry
   loop: 'no'
+- key: checked-by
+  of: entry
+  kind: list
+  description: '要素 checked-by。definition.tsv の項目 def.v0.28。'
+  type: path
+  exists: file
+  unique: entry
 - key: state
   of: entry
   kind: one
