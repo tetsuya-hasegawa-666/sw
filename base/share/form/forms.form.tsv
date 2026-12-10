@@ -1,4 +1,4 @@
-# format: master.v0.01
+# format: master.v0.02
 # The form of the table of the forms (forms.tsv): 1 row for each format, its name and the place of its form, seen
 # from the folder of the table.
 -	form	rows

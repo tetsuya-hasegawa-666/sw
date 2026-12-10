@@ -32,7 +32,9 @@ for v; do
     [ -n "$v" ] || fail "a value is empty"
     case $v in *$'\t'* | *$'\n'*) fail "a value is 1 line without a tab" ;; esac
 done
-if [ "$drop" = 0 ] && LC_ALL=C grep -q '[^ -~]' <<<"$1"; then fail "the English text is not ASCII: $1"; fi
+if [ "$drop" = 0 ] && ! JA_TEXT=$1 LC_ALL=C awk -f "$lib/ascii.awk" --source 'BEGIN { exit !ascii_text(ENVIRON["JA_TEXT"]) }'; then
+    fail "the English text is not ASCII: $1"
+fi
 if [ "$drop" = 0 ]; then case $1 in '#'*) fail "the English text starts with #: $1" ;; esac; fi
 [ -f "$file" ] || fail "the library is not there: $file"
 
@@ -46,7 +48,7 @@ if [ "$drop" = 1 ]; then
         END { for (e in out) if (!(e in seen)) { print "FAIL " ENVIRON["JA_SHOWN"] ": no row for the text: " e > "/dev/stderr"; bad = 1 } exit bad }
     ' "$file" >"$new" || exit 1
 else
-    ja=$(printf '%s\n' "$2" | LC_ALL=C awk -v BINMODE=3 -v JS=0 -f "$lib/uplus-encode.awk")
+    ja=$(printf '%s\n' "$2" | LC_ALL=C awk -v BINMODE=3 -f "$lib/uplus-encode.awk")
     JA_EN=$1 JA_JA=$ja LC_ALL=C awk -v BINMODE=3 '
         BEGIN { en = ENVIRON["JA_EN"]; ja = ENVIRON["JA_JA"] }
         /^#/ { print; next }

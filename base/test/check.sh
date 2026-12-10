@@ -129,6 +129,11 @@ data "a${t}size${t}huge"
 cmd "$x"
 check "a value that is not 1 of the values of its key fails" "$(fails "FAIL $x:2: the value of size is not 1 of its values (small, big): huge"; echo $?)"
 
+fresh "${size[@]}"
+data "a${t}size${t}sm"$'\303\251'"ll" "b${t}size${t}small"
+cmd "$x"
+check "a line with a character that is not printable ASCII or a tab fails, and the values are still judged" "$(fails "FAIL $x:2: the line holds a character that is not printable ASCII or a tab" "FAIL $x:2: the value of size is not 1 of its values (small, big): sm"$'\303\251'"ll"; echo $?)"
+
 form=(); K count one type number; K flag one type yes-no; K tag one type name; K place one type path
 fresh "${form[@]}"
 data "a${t}count${t}-2.5" "a${t}flag${t}no" "a${t}tag${t}a/b.c_d-e" "a${t}place${t}lib/x.awk"

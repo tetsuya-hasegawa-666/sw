@@ -4,7 +4,8 @@
 # the forms (forms of the table of the places, lib/place.sh) gives the form of the format. A form is itself a file,
 # of the format of the master form, which tells how a form is written and is read by itself. Before a file, the form
 # of its format is checked, and before a form, the master form: each file once in a run. The values of a file whose
-# form fails are not judged.
+# form fails are not judged. Apart from the form, ascii.awk of lib/ checks that each line holds printable ASCII
+# characters and tabs only, so that the values of a file are judged though a line fails.
 # form.awk judges where each key stands (of), how many values it holds (kind), the keys that are needed (needed),
 # the keys that the form does not give, and the rules of flat text. Then each value is judged by these lines:
 #   type       text (when not given); number, an integer or a decimal number such as -2 or 0.5; yes-no, yes or no;
@@ -29,8 +30,8 @@
 #        check.sh --before OLD FILE    checks FILE, and judges its keys of kept by the file before, OLD
 # Output: "PASS FILE" on standard output for each file that keeps its form and all its values, else a line
 # "FAIL FILE:LINE: WHY" or "FAIL FILE: WHY" on standard error for each break. A file of base/ is named by its place
-# under base/, as share/NAME.tsv; a FILE as it is given. A file that breaks a rule of flat text or of form.awk gives its first
-# break only, and its values are not judged.
+# under base/, as share/NAME.tsv; a FILE as it is given. A file that breaks a rule of form.awk gives its first break
+# only, and its values are not judged; each line that is not ASCII is named.
 # Exit status: 0 all pass / 1 a file fails / 2 wrong usage, or awk cannot read a pattern of a form
 # The test: ../test/check.sh.
 set -euo pipefail
@@ -107,8 +108,10 @@ function fail(why, shown, no) { print "FAIL " shown (no == "" ? ": " : ":" no ":
 function quote(s) { gsub(/\047/, "\047\\\047\047", s); return "\047" s "\047" }
 
 # Check the file at place, named shown: its form first. 1 when it passes.
-function check_file(shown, place,    f, fp, why, p, ok) {
+function check_file(shown, place,    f, fp, why, p, ok, nb, i) {
     DONE[place] = 1
+    nb = ascii_file(place)
+    for (i = 1; i <= nb; i++) fail("the line holds a character that is not printable ASCII or a tab", shown, ASCII_AT[i])
     if (!form_read(TABLE, place)) {
         why = FORM_ERR
         p = "the file " place " "
@@ -122,7 +125,7 @@ function check_file(shown, place,    f, fp, why, p, ok) {
     if (!(fp in DONE)) check_file(shown_of(fp), fp)
     if (!DONE[fp]) { fail("the form of its format " f " fails: " shown_of(fp), shown, ""); return DONE[place] = 0 }
     tree_reset()
-    ok = check_values(f, shown, place)
+    ok = check_values(f, shown, place) && nb <= 0
     if (!check_name(f, shown, place)) ok = 0
     if (!ok) return DONE[place] = 0
     print "PASS " shown
@@ -312,4 +315,4 @@ function check_kept(f, shown, namekey, keeps, kn,    line, no, a, b, e, k, v, i,
 '
 CHECK_TABLE=$table CHECK_BASE=$base CHECK_BEFORE=$before CHECK_NAMES=$(printf '%s\n' "${names[@]}") \
     CHECK_PLACES=$(printf '%s\n' "${places[@]}") \
-    LC_ALL=C awk -v BINMODE=3 -f "$lib/tree.awk" -f "$lib/form.awk" --source "$prog"
+    LC_ALL=C awk -v BINMODE=3 -f "$lib/ascii.awk" -f "$lib/tree.awk" -f "$lib/form.awk" --source "$prog"

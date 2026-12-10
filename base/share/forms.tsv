@@ -1,7 +1,7 @@
 # format: forms.v0.01
 # The table of the forms of base/: the place of the form of each format, seen from this folder.
 # columns: format, form
-master.v0.01	form/master.form.tsv
+master.v0.02	form/master.form.tsv
 forms.v0.01	form/forms.form.tsv
 definition.v0.01	form/definition.form.tsv
 japanese.v0.01	form/japanese.form.tsv

@@ -1,4 +1,4 @@
-# format: master.v0.01
+# format: master.v0.02
 # The form of the library of the Japanese of the texts of the views (var/japanese.tsv): 1 row for each English text,
 # the text and its Japanese in the U+ form.
 -	form	rows

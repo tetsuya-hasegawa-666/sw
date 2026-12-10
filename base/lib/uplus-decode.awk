@@ -1,28 +1,8 @@
-# uplus-decode.awk -- turn ASCII text in the U+ form back into UTF-8 text. Run with LC_ALL=C (one byte is one character).
-# Every (U+XXXX), XXXX being 4 to 6 hex digits (capital letters) of a code point up to 10FFFF, becomes that character.
-# Everything else passes unchanged. decode of the output of uplus-encode.awk is the same bytes as the input of uplus-encode.awk.
-#
-# The cases (lib/uplus-decode-vrf.sh runs them; the form is in ../vrf/README.md, section 5):
-# case: every (U+XXXX) becomes its character
-#   stdin: a (U+6C7A) (U+0028)U+1) b
-#   exit: 0
-#   stdout: a \346\261\272 (U+1) b
-# case: a CR LF line end stays CR LF
-#   stdin: (U+6C7A)\r
-#   exit: 0
-#   stdout: \346\261\272\r
-# case: 5 hex digits become a character of 4 bytes
-#   stdin: (U+1F600) 4 bytes
-#   exit: 0
-#   stdout: \360\237\230\200 4 bytes
-# case: UTF-8 text passes unchanged
-#   stdin: a \346\261\272 b
-#   exit: 0
-#   stdout: a \346\261\272 b
-# case: small letters, 3 digits, (U+0000) and a code point above 10FFFF pass unchanged
-#   stdin: (U+6c7a) (U+123) (U+0000) (U+110000)
-#   exit: 0
-#   stdout: (U+6c7a) (U+123) (U+0000) (U+110000)
+# uplus-decode.awk -- turns ASCII text in the U+ form back into UTF-8 text. Run with LC_ALL=C (1 byte is 1
+# character). Each (U+XXXX), XXXX being 4 to 6 capital hex digits of a code point from 1 to 10FFFF, becomes that
+# character; everything else passes unchanged, a CR LF line end too. The output of uplus-encode.awk becomes the same
+# bytes as its input.
+# The test: ../test/uplus-decode.sh.
 
 function hex(h,    i, v) {
     v = 0

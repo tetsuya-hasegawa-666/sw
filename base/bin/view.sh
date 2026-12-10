@@ -55,7 +55,7 @@ if [ "$mode" = english ]; then cat "$tmp/english.yaml"; exit 0; fi
 if [ -f "$library" ]; then LC_ALL=C awk -v BINMODE=3 -f "$lib/uplus-decode.awk" <"$library" >"$tmp/decoded"; fi
 LC_ALL=C awk '!/\t$/' "$tmp/decoded" >"$tmp/library"
 
-japanese() { LC_ALL=C awk -v KIND=yaml -v MODE="$1" -v NAME="$name" -f "$lib/japanese.awk" "$tmp/library" "$tmp/english.yaml"; }
+japanese() { LC_ALL=C awk -v MODE="$1" -v NAME="$name" -f "$lib/japanese.awk" "$tmp/library" "$tmp/english.yaml"; }
 case $mode in
     missing) japanese missing; exit 0 ;;
     unused)

@@ -1,4 +1,4 @@
-# format: master.v0.01
+# format: master.v0.02
 # The form of the forms: a form tells the keys of the files of 1 format. The entry - of a form
 # holds the keys of the whole form; each other entry is a key of the files of the format.
 -	list	keys
@@ -11,13 +11,13 @@ form	values	entries
 form	values	rows
 list	of	file
 list	kind	one
-list	meaning	The name under which the entries or the rows stand in the records. A form without it gives keys of the entry - only.
+list	meaning	The key under which the entries or the rows stand in the value of a file, the map that a view shows. A form without it gives keys of the entry - only.
 name	of	file
 name	kind	one
-name	meaning	The key under which the name of an entry stands in the records.
+name	meaning	The key under which the name of an entry stands in the value of a file.
 format-key	of	file
 format-key	kind	one
-format-key	meaning	The key under which the name of the format stands in the records. A form without it gives no record of the format.
+format-key	meaning	The key under which the name of the format stands in the value of a file. A form without it gives no name of the format there.
 columns	of	file
 columns	kind	list
 columns	meaning	The columns of a file of the form rows, in their order: the line # columns: of the file names them so.
